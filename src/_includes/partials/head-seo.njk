@@ -3,9 +3,10 @@
 {%- set pelnyTytul = (title + " - " + site.autor) if title else site.title %}
 <title>{{ pelnyTytul }}</title>
 <meta name="description" content="{{ opisSEO or site.description }}">
-<link rel="canonical" href="{{ page.url | absUrl(site.url) }}">
 {%- if noindex %}
 <meta name="robots" content="noindex">
+{%- else %}
+<link rel="canonical" href="{{ page.url | absUrl(site.url) }}">
 {%- endif %}
 <meta property="og:type" content="{{ 'article' if ogTyp == 'article' else 'website' }}">
 <meta property="og:title" content="{{ pelnyTytul }}">

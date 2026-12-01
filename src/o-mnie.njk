@@ -65,7 +65,7 @@ opisSEO: "Cześć, jestem Tomek. Lubię zgłębiać, jak coś działa i dlaczego
         <div class="doswiadczenie__okres">2010</div>
         <div>
           <h3>Magister politologii, Uniwersytet Warszawski</h3>
-          <p>Specjalność polityka społeczna. Praca magisterska o historii finansowania systemu ubezpieczeń społecznych w Polsce. Stąd od dawna moje zainteresowanie tematem "w jaki sposób zapewnić sobie dodatkową prywatną emeryturę?".</p>
+          <p>Specjalność polityka społeczna. Praca magisterska o historii finansowania systemu ubezpieczeń społecznych w Polsce. Stąd od dawna moje zainteresowanie tematem „w jaki sposób zapewnić sobie dodatkową prywatną emeryturę?”.</p>
         </div>
       </div>
     </div>
@@ -101,11 +101,13 @@ opisSEO: "Cześć, jestem Tomek. Lubię zgłębiać, jak coś działa i dlaczego
           <h3>Portfel emerytalny - skład aktualny</h3>
           <div class="portfel__wykres-uklad">
             <div class="donut" id="donut">
-              <svg width="190" height="190" viewBox="0 0 42 42" role="img" aria-label="Wykres kołowy portfela: akcje 67%, obligacje 32%, gotówka 1%">
+              <svg width="190" height="190" viewBox="0 0 42 42" role="img" aria-label="Wykres kołowy portfela: {% for s in site.portfel %}{{ s.nazwa | lower }} {{ s.pct }}%{% if not loop.last %}, {% endif %}{% endfor %}">
                 <circle cx="21" cy="21" r="15.915" fill="none" stroke="#E6EAF2" stroke-width="5.5"></circle>
-                <circle data-seg="akcje" class="donut__seg--akcje" cx="21" cy="21" r="15.915" fill="none" stroke="#1E56D6" stroke-width="5.5" stroke-dasharray="67 33" stroke-dashoffset="0"></circle>
-                <circle data-seg="obligacje" class="donut__seg--obligacje" cx="21" cy="21" r="15.915" fill="none" stroke="#8FB0F5" stroke-width="5.5" stroke-dasharray="32 68" stroke-dashoffset="-67"></circle>
-                <circle data-seg="gotowka" class="donut__seg--gotowka" cx="21" cy="21" r="15.915" fill="none" stroke="#131A26" stroke-width="5.5" stroke-dasharray="1 99" stroke-dashoffset="-99"></circle>
+                {%- set przesuniecie = 0 %}
+                {%- for s in site.portfel %}
+                <circle data-seg="{{ s.id }}" class="donut__seg" cx="21" cy="21" r="15.915" fill="none" stroke="{{ s.kolor }}" stroke-width="5.5" stroke-dasharray="{{ s.pct }} {{ 100 - s.pct }}" stroke-dashoffset="{{ -przesuniecie }}" style="--seg-pct:{{ s.pct }};--seg-rest:{{ 100 - s.pct }};animation-duration:{{ s.czas }};animation-delay:{{ s.opoznienie }}"></circle>
+                {%- set przesuniecie = przesuniecie + s.pct %}
+                {%- endfor %}
               </svg>
               <div class="donut__srodek">
                 <div id="donut-wartosc" hidden>
@@ -116,9 +118,9 @@ opisSEO: "Cześć, jestem Tomek. Lubię zgłębiać, jak coś działa i dlaczego
               </div>
             </div>
             <div class="legenda">
-              <div class="legenda__wiersz" data-seg="akcje" tabindex="0"><span class="legenda__kwadrat" style="background:#1E56D6"></span><span><strong>67%</strong> &middot; Akcje globalne <span>(VWCE / FWIA)</span></span></div>
-              <div class="legenda__wiersz" data-seg="obligacje" tabindex="0"><span class="legenda__kwadrat" style="background:#8FB0F5"></span><span><strong>32%</strong> &middot; Obligacje <span>(EDO i ROD)</span></span></div>
-              <div class="legenda__wiersz" data-seg="gotowka" tabindex="0"><span class="legenda__kwadrat" style="background:#131A26"></span><span><strong>1%</strong> &middot; Gotówka</span></div>
+              {%- for s in site.portfel %}
+              <div class="legenda__wiersz" data-seg="{{ s.id }}" tabindex="0"><span class="legenda__kwadrat" style="background:{{ s.kolor }}"></span><span><strong>{{ s.pct }}%</strong> &middot; {{ s.nazwa }}{% if s.opis %} <span>({{ s.opis }})</span>{% endif %}</span></div>
+              {%- endfor %}
             </div>
           </div>
         </div>

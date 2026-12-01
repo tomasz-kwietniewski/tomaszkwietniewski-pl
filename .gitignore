@@ -14,3 +14,4 @@ _img-cache/
 
 # Kod momentum-strategy pobierany w CI do budowy planszy demo
 _momentum/
+_momentum_out/

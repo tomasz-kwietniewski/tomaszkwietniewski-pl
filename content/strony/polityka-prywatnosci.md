@@ -2,7 +2,7 @@
 title: "Polityka prywatności"
 slug: "polityka-prywatnosci"
 date: "2021-04-22T14:15:16"
-modified: "2026-07-17T12:00:00"
+modified: "2026-12-01T17:00:00"
 url_stara: "https://tomaszkwietniewski.pl/polityka-prywatnosci/"
 typ: "strona"
 ---
@@ -19,7 +19,7 @@ typ: "strona"
 <h2>§2. Jakie dane przetwarzam i po co</h2>
 
 <ol>
-<li><strong>Newsletter</strong> - Twój adres e-mail. Podstawa: zgoda (art. 6 ust. 1 lit. a RODO), którą wyrażasz zapisując się przez formularz. Możesz ją cofnąć w każdej chwili - każda wiadomość zawiera link do wypisania się.</li>
+<li><strong>Newsletter</strong> - Twój adres e-mail oraz (opcjonalnie) imię, jeśli podasz je w formularzu. Podstawa: zgoda (art. 6 ust. 1 lit. a RODO), którą wyrażasz zapisując się przez formularz. Możesz ją cofnąć w każdej chwili - każda wiadomość zawiera link do wypisania się.</li>
 <li><strong>Kontakt e-mailowy</strong> - dane zawarte w Twojej wiadomości, co najmniej adres e-mail. Podstawa: prawnie uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO), czyli możliwość udzielenia Ci odpowiedzi.</li>
 <li><strong>Logi serwera</strong> - standardowe dane techniczne (m.in. adres IP), zapisywane przez dostawcę hostingu przy każdym wejściu na stronę w celu zapewnienia jej bezpieczeństwa i prawidłowego działania. Podstawa: prawnie uzasadniony interes.</li>
 </ol>
@@ -48,7 +48,7 @@ typ: "strona"
 
 <h2>§6. Twoje prawa</h2>
 
-<p>W związku z przetwarzaniem danych przysługuje Ci prawo do: dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, wniesienia sprzeciwu oraz cofnięcia zgody w dowolnym momencie (bez wpływu na zgodność z prawem przetwarzania sprzed cofnięcia). Masz też prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
+<p>W związku z przetwarzaniem danych przysługuje Ci prawo do: dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, wniesienia sprzeciwu oraz cofnięcia zgody w dowolnym momencie (bez wpływu na zgodność z prawem przetwarzania sprzed cofnięcia). Masz też prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stanisława Moniuszki 1A, 00-014 Warszawa, <a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
 
 <h2>§7. Dobrowolność podania danych</h2>
 
@@ -63,7 +63,6 @@ typ: "strona"
 <ol>
 <li>Ta strona nie zapisuje na Twoim urządzeniu żadnych plików cookies i nie używa skryptów śledzących. Dlatego nie zobaczysz tu banera z prośbą o zgodę - nie ma na co jej wyrażać. Wyszukiwarka i czcionki działają lokalnie, bez zewnętrznych usług.</li>
 <li>W niektórych wpisach osadzone są filmy z YouTube w trybie rozszerzonej prywatności (domena youtube-nocookie.com). Taki film nie zapisuje cookies, dopóki nie klikniesz odtwarzania. Po kliknięciu YouTube (Google) może zapisać na Twoim urządzeniu własne pliki zgodnie ze swoją polityką prywatności.</li>
-<li>Część starszych wpisów zawiera osadzone podglądy artykułów z innych blogów. Ładują się one z serwerów tych stron i podlegają ich politykom prywatności.</li>
 </ol>
 
 <h2>Prawa autorskie</h2>

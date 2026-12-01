@@ -1,21 +1,55 @@
-import { cpSync, existsSync } from "node:fs";
-import Image from "@11ty/eleventy-img";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import path from "node:path";
 import { SLUGI } from "./lib/kategorie.js";
-import { OPCJE_IMG, zrodloObrazka, htmlObrazka, escapeHtml } from "./lib/obrazki.js";
+import { odmianaWpisow } from "./lib/zrodla.js";
+import {
+  metadaneObrazka,
+  htmlObrazka,
+  wyczyscAktywneObrazki,
+  aktywnePlikiObrazkow,
+} from "./lib/obrazki.js";
 
 export default function (eleventyConfig) {
   // Treść i media pozostają nietknięte w repo; do wyjścia kopiujemy tylko to, co publiczne.
   eleventyConfig.addPassthroughCopy({ "media": "media" });
-  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  // Zasoby frontowe jawnie - bez kopiowania ciężkich oryginałów PNG/JPG (hormon-feature.png,
+  // pilkarze-kolaz.png, thumb1.png, portret.jpg), z których strona korzysta wyłącznie
+  // przez warianty WebP w /media/opt/. plaza.jpg zostaje jako fallback og:image.
+  eleventyConfig.addPassthroughCopy({ "src/assets/css": "assets/css" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/fonts": "assets/fonts" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/img/*.svg": "assets/img" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/img/plaza.jpg": "assets/img/plaza.jpg" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/img/projekty/*.webp": "assets/img/projekty" });
   // Miniatury YouTube pobrane w trakcie builda (lib/miniatury.js).
   eleventyConfig.addPassthroughCopy({ "_yt-cache": "media/yt" });
-  // Warianty WebP wygenerowane przez shortcode "obrazek" - cache poza _site,
+
+  // Warianty WebP wygenerowane przez @11ty/eleventy-img - cache poza _site,
   // żeby czyszczenie _site nie wymuszało ponownego przetwarzania (CI cache'uje katalog).
-  // Kopiowanie po buildzie, nie passthrough - passthrough kopiuje PRZED renderowaniem
-  // szablonów, czyli zanim shortcode zdąży wygenerować pliki.
-  eleventyConfig.on("eleventy.after", () => {
-    if (existsSync("_img-cache")) cpSync("_img-cache", "_site/media/opt", { recursive: true });
+  // Kopiowanie po buildzie wyłącznie aktywnych plików, a przy pełnym buildzie sprzątanie
+  // osieroconych plików z _img-cache, żeby nie puchły w cache CI i na GitHub Pages.
+  eleventyConfig.on("eleventy.before", () => {
+    wyczyscAktywneObrazki();
   });
+  eleventyConfig.on("eleventy.after", ({ runMode }) => {
+    if (!existsSync("_img-cache")) return;
+    const aktywne = aktywnePlikiObrazkow();
+    mkdirSync("_site/media/opt", { recursive: true });
+    if (aktywne.size === 0) {
+      cpSync("_img-cache", "_site/media/opt", { recursive: true });
+      return;
+    }
+    for (const plik of aktywne) {
+      const zrodlo = path.join("_img-cache", plik);
+      if (existsSync(zrodlo)) cpSync(zrodlo, path.join("_site/media/opt", plik));
+    }
+    if (runMode === "build") {
+      for (const plik of readdirSync("_img-cache")) {
+        if (!aktywne.has(plik)) rmSync(path.join("_img-cache", plik), { force: true });
+      }
+    }
+  });
+
   // Plansza demo aplikacji Momentum Strategy (statyczny HTML na danych przykładowych).
   // Generowana w repo momentum-strategy: scripts/build_demo.py --out demo/momentum.
   // Leży poza src/, żeby Eleventy nie przetwarzał jej jako szablonu - nie edytować ręcznie.
@@ -35,10 +69,9 @@ export default function (eleventyConfig) {
   // Responsywny obrazek: warianty WebP + srcset + width/height (bez CLS).
   // Oryginały z WP na listach ważyły po 0,5-1,2 MB przy kaflu 180 px wysokości.
   // SVG (placeholdery) i adresy zewnętrzne przechodzą bez przetwarzania.
-  // UWAGA: NIE działa wewnątrz {% include %} w pętli (async w Nunjucks renderuje
-  // się pusto) - tam używać filtra kartaObrazek (dane liczone w src/_data/wpisy.js).
+  // UWAGA: NIE działa wewnątrz {% include %}/{% macro %} w pętli (async w Nunjucks renderuje
+  // się pusto) - tam używać filtrów kartaObrazek / oknoObrazek (dane liczone w src/_data/).
   eleventyConfig.addNunjucksAsyncShortcode("obrazek", async (src, opcje = {}) => {
-    const zrodlo = zrodloObrazka(src);
     const atrybuty = {
       alt: opcje.alt || "",
       loading: opcje.loading || "lazy",
@@ -47,8 +80,8 @@ export default function (eleventyConfig) {
     if (opcje.klasa) atrybuty.class = opcje.klasa;
     if (opcje.styl) atrybuty.style = opcje.styl;
     if (opcje.fetchpriority) atrybuty.fetchpriority = opcje.fetchpriority;
-    if (!zrodlo || zrodlo.endsWith(".svg")) return htmlObrazka(null, src, atrybuty);
-    const metadata = await Image(zrodlo, { ...OPCJE_IMG, widths: opcje.szerokosci || [320, 480, 800] });
+    const metadata = await metadaneObrazka(src, opcje.szerokosci || [320, 480, 800]);
+    if (!metadata) return htmlObrazka(null, src, atrybuty);
     return htmlObrazka(metadata, src, { ...atrybuty, sizes: opcje.sizes || "100vw" });
   });
 
@@ -64,6 +97,17 @@ export default function (eleventyConfig) {
     })
   );
 
+  // Zrzut w interaktywnym oknie podglądu na /projekty/ - metadane policzone w src/_data/projektyOkna.js.
+  eleventyConfig.addFilter("oknoObrazek", (slajd) =>
+    htmlObrazka(slajd.obrazek, slajd.src, {
+      alt: slajd.alt || "",
+      class: slajd.cale ? "okno-podgladu__obrazek okno-podgladu__obrazek--cale" : "okno-podgladu__obrazek",
+      sizes: "(max-width: 1024px) calc(100vw - 64px), 600px",
+      loading: "lazy",
+      decoding: "async",
+    })
+  );
+
   // timeZone jawnie: bez tego data wyświetlana zależałaby od strefy procesu (runner CI = UTC).
   eleventyConfig.addFilter("dataPL", (d) =>
     new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Warsaw" }).format(new Date(d))
@@ -73,6 +117,7 @@ export default function (eleventyConfig) {
   // Absolutny URL produkcyjny; encodeURI odtwarza formę %CC%A8 dla slugów ze znakami NFD.
   eleventyConfig.addFilter("absUrl", (p, base) => new URL(encodeURI(p), base || "https://tomaszkwietniewski.pl").href);
   eleventyConfig.addFilter("slugKategorii", (nazwa) => SLUGI[nazwa] || "");
+  eleventyConfig.addFilter("odmianaWpisow", odmianaWpisow);
   // Wpisy z danej kategorii (strony /blog/temat/<slug>/)
   eleventyConfig.addFilter("wTemacie", (wpisy, slug) => wpisy.filter((w) => w.kategorieSlugi.includes(slug)));
   eleventyConfig.addFilter("take", (tablica, n) => (tablica || []).slice(0, n));

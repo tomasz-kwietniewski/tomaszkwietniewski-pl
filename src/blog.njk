@@ -6,7 +6,7 @@ title: Blog
 <div class="widok kontener" style="padding-block:64px">
   <div class="blog-intro">
     <h1>Blog</h1>
-    <p>Wszystko, co przeczytałem, sprawdziłem i uznałem za warte Twojego czasu. {{ wpisy.length }} wpisów od {{ wpisy[wpisy.length - 1].date.getFullYear() }} roku.</p>
+    <p>Wszystko, co przeczytałem, sprawdziłem i uznałem za warte Twojego czasu. {{ wpisy.length | odmianaWpisow }} od {{ wpisy[wpisy.length - 1].date.getFullYear() }} roku.</p>
   </div>
 
   <nav class="filtry" id="filtry" aria-label="Filtruj wpisy po temacie">

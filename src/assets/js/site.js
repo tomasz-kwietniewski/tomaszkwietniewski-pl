@@ -73,7 +73,9 @@
         else p.removeAttribute("aria-current");
       });
       if (licznik) {
-        licznik.textContent = widoczne === 1 ? "1 wpis" : widoczne + " wpisów";
+        var j = widoczne % 10, d = widoczne % 100;
+        var forma = widoczne === 1 ? "wpis" : (j >= 2 && j <= 4 && (d < 12 || d > 14) ? "wpisy" : "wpisów");
+        licznik.textContent = widoczne + " " + forma;
       }
       var adres = temat ? "/blog/?temat=" + encodeURIComponent(temat) : "/blog/";
       history.replaceState(null, "", adres);
@@ -161,12 +163,22 @@
       }
     };
 
+    var przypiety = null;
     elementy.forEach(function (el) {
       el.addEventListener("mouseenter", function () { ustaw(el.dataset.seg); });
-      el.addEventListener("mouseleave", function () { ustaw(null); });
+      el.addEventListener("mouseleave", function () { ustaw(przypiety); });
       // klawiatura: wiersze legendy mają tabindex="0"
       el.addEventListener("focus", function () { ustaw(el.dataset.seg); });
-      el.addEventListener("blur", function () { ustaw(null); });
+      el.addEventListener("blur", function () { ustaw(przypiety); });
+      // dotyk / kliknięcie: przełącza wybrany segment na ekranach mobilnych
+      el.addEventListener("click", function (e) {
+        e.stopPropagation();
+        przypiety = przypiety === el.dataset.seg ? null : el.dataset.seg;
+        ustaw(przypiety);
+      });
+    });
+    document.addEventListener("click", function () {
+      if (przypiety !== null) { przypiety = null; ustaw(null); }
     });
   }
 
@@ -264,8 +276,9 @@
         }, 60);
       };
       skrypt.onerror = function () {
-        // pozwól na ponowną próbę przy kolejnym otwarciu modala
+        // pozwól na ponowną próbę przy kolejnym otwarciu modala bez duplikowania arkusza CSS
         szukajZaladowane = false;
+        css.remove();
         skrypt.remove();
         var info = document.getElementById("szukaj-info");
         if (info) info.hidden = false;
@@ -318,7 +331,8 @@
     function pokaz(i) {
       nr = (i + elementy.length) % elementy.length;
       var a = elementy[nr];
-      if (a.dataset.szer) { obraz.width = +a.dataset.szer; obraz.height = +a.dataset.wys; }
+      if (a.dataset.szer && a.dataset.wys) { obraz.width = +a.dataset.szer; obraz.height = +a.dataset.wys; }
+      else { obraz.removeAttribute("width"); obraz.removeAttribute("height"); }
       obraz.src = a.getAttribute("href");
       obraz.alt = a.dataset.podpis || "";
       podpis.textContent = (a.dataset.podpis || "") + " ";

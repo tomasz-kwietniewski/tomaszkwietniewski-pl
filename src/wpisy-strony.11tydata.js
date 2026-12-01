@@ -11,7 +11,7 @@ export default {
     permalink: (data) => data.wpis.permalink,
     title: (data) => data.wpis.title,
     opisSEO: (data) => data.wpis.metaDescription,
-    ogObrazek: (data) => data.wpis.miniatura,
+    ogObrazek: (data) => (data.wpis.miniatura && !data.wpis.miniatura.endsWith(".svg") ? data.wpis.miniatura : null),
     // JSON-LD budowany w JS i serializowany tutaj ("<" escapowane, żeby treść
     // nie mogła zamknąć tagu <script>); head-seo.njk tylko wypisuje string.
     jsonLd: (data) => {

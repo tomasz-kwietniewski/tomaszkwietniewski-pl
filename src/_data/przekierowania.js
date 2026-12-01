@@ -31,9 +31,10 @@ export default function () {
   // dysku jest w NFD, więc adres wpisany ręcznie w normalnej formie NFC dawał
   // 404. Dokładamy przekierowanie NFC -> NFD. Wpisy zaplanowane pomijamy.
   const TERAZ = Date.now();
+  const POKAZ_PRZYSZLE = process.env.ELEVENTY_PRZYSZLE === "1";
   for (const plik of readdirSync("content/wpisy").filter((f) => f.endsWith(".md"))) {
     const { data: fm } = matter(readFileSync(path.join("content/wpisy", plik), "utf8"));
-    if (parsujDate(fm.date, plik).getTime() > TERAZ) continue;
+    if (!POKAZ_PRZYSZLE && parsujDate(fm.date, plik).getTime() > TERAZ) continue;
     const slug = slugWpisu(fm, plik);
     const nfc = slug.normalize("NFC");
     if (nfc !== slug) lista.push({ od: `/${nfc}/`, do: `/${slug}/` });

@@ -7,7 +7,7 @@ zostały wykonane i NIE należy ich powtarzać (historia: git log, pamięć proj
 ## Stan produkcji
 
 - Hosting: GitHub Pages, repo publiczne `tomasz-kwietniewski/tomaszkwietniewski-pl`,
-  workflow `.github/workflows/deploy-pages.yml` (push do main + cron 2x dziennie + ręcznie).
+  workflow `.github/workflows/deploy-pages.yml` (push do main + cron 4x dziennie + ręcznie).
 - Domena: apex `tomaszkwietniewski.pl`, rekordy A w panelu DNS SEOHost na adresy GitHuba:
   185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
   (+ AAAA 2606:50c0:8000..8003::153). Plik CNAME przez passthrough `CNAME.gotowy` -> `CNAME`.

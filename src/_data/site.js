@@ -27,4 +27,11 @@ export default {
     "stockbroker.pl",
     "systemtrader.pl",
   ],
+  // Skład rodzinnego portfela emerytalnego (O mnie: wykres donut, legenda, aria-label).
+  // Jedno źródło prawdy - zmiana procentów aktualizuje SVG, animację CSS i legendę naraz.
+  portfel: [
+    { id: "akcje", nazwa: "Akcje globalne", opis: "VWCE / FWIA", pct: 67, kolor: "#1E56D6", opoznienie: ".2s", czas: "1.2s" },
+    { id: "obligacje", nazwa: "Obligacje", opis: "EDO i ROD", pct: 32, kolor: "#8FB0F5", opoznienie: ".5s", czas: "1.2s" },
+    { id: "gotowka", nazwa: "Gotówka", opis: "", pct: 1, kolor: "#131A26", opoznienie: ".9s", czas: ".8s" },
+  ],
 };

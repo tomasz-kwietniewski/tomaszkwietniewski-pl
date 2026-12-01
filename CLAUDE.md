@@ -100,8 +100,8 @@ na ten adres (szczegóły DNS i pułapka certyfikatu: pamięć projektu, `WDROZE
   bez offsetu - parser to obsługuje. Nie pisać dat YAML bez cudzysłowu z offsetem.
 - **Publikacja zaplanowana:** wpis z przyszłą datą (frontmatter `date`) jest pomijany
   w buildzie (`src/_data/wpisy.js`) - ukryty (brak strony, /blog/, sitemap, RSS) do czasu.
-  Cron w `deploy-pages.yml` (`20 5,6,12 * * *` = 07:20, 08:20 i 14:20 CEST; trzeci przebieg
-  to zapas na zgubiony run) przebudowuje stronę i ujawnia wpis. Podgląd zaplanowanych
+  Cron w `deploy-pages.yml` (`20 5,6,7,12 * * *` = 07:20/08:20/09:20/14:20 CEST i
+  06:20/07:20/08:20/13:20 CET; 12:20 UTC to zapas na zgubiony run) przebudowuje stronę i ujawnia wpis. Podgląd zaplanowanych
   lokalnie: `ELEVENTY_PRZYSZLE=1 npx @11ty/eleventy`. `verify_build.mjs` liczy tylko
   opublikowane i pilnuje, że zaplanowane NIE wyciekły do `_site`. Publikacja natychmiastowa
   = data bieżąca/przeszła. UWAGA: GitHub wyłącza cron po 60 dniach bez commitów - po dłuższej

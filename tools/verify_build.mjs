@@ -219,8 +219,24 @@ ok(`feed.xml: ${itemy} pozycji`);
 
 const sitemapa = readFileSync(path.join(SITE, "sitemap.xml"), "utf8");
 const loce = (sitemapa.match(/<loc>/g) || []).length;
-if (loce < opublikowane + stronyPliki.length + 7) blad(`sitemap.xml ma ${loce} adresów - za mało`);
+const oczekiwaneLoce = opublikowane + (stronyPliki.length - 1) + 8 + 5; // bez noindex dziekuje-bardzo, + 8 widoków + 5 kategorii
+if (!sitemapa.includes("<loc>https://tomaszkwietniewski.pl/polecam/</loc>")) blad("sitemap.xml: brak /polecam/");
+if (loce < oczekiwaneLoce) blad(`sitemap.xml ma ${loce} adresów, oczekiwano co najmniej ${oczekiwaneLoce}`);
 else ok(`sitemap.xml: ${loce} adresów`);
+
+// Higiena SEO: 404 z noindex i bez canonicala, brak .svg w og:image, komplet obrazków na /projekty/
+const html404 = readFileSync(path.join(SITE, "404.html"), "utf8");
+if (!html404.includes('name="robots" content="noindex"')) blad("404.html: brak noindex");
+if (html404.includes('rel="canonical"')) blad("404.html: nie powinien mieć rel=canonical");
+let ogSvg = 0;
+for (const plik of html) {
+  const tresc = readFileSync(plik, "utf8");
+  if (/property="og:image" content="[^"]+\.svg"/.test(tresc)) { blad(`og:image wskazuje na SVG w ${plik}`); ogSvg++; }
+}
+const projektyHtmlSpr = readFileSync(path.join(SITE, "projekty", "index.html"), "utf8");
+const oknoImg = (projektyHtmlSpr.match(/class="okno-podgladu__obrazek/g) || []).length;
+if (oknoImg !== 15) blad(`/projekty/: wyrenderowano ${oknoImg} obrazków w oknach podglądu, oczekiwano 15`);
+if (!ogSvg && oknoImg === 15) ok("SEO i /projekty/: 404 noindex, brak SVG w og:image, 15/15 obrazków w oknach podglądu");
 
 // ---------- 5. Pagefind ----------
 if (!existsSync(path.join(SITE, "pagefind", "pagefind-ui.js"))) blad("brak indeksu Pagefind (uruchom npm run build, nie sam eleventy)");

@@ -2,6 +2,7 @@
 // Uruchamiany w npm run check; musi dawać ten sam wynik w każdej strefie
 // (CI = UTC, lokalnie = Europe/Warsaw), bo o to cały mechanizm chodzi.
 import { parsujDate } from "../lib/daty.js";
+import { odmianaWpisow } from "../lib/zrodla.js";
 
 const przypadki = [
   ["2026-07-26T08:00:00", "2026-07-26T06:00:00.000Z"],       // lato: +02:00
@@ -32,6 +33,19 @@ for (const zly of bledne) {
 }
 // Godzina nieistniejąca (skok DST) - wystarczy, że nie wywala i daje poprawny moment +-1h.
 parsujDate("2026-03-29T02:30:00", "test.md");
+
+const odmiany = [
+  [0, "0 wpisów"], [1, "1 wpis"], [2, "2 wpisy"], [4, "4 wpisy"], [5, "5 wpisów"],
+  [12, "12 wpisów"], [14, "14 wpisów"], [21, "21 wpisów"], [22, "22 wpisy"],
+  [43, "43 wpisy"], [96, "96 wpisów"], [101, "101 wpisów"], [102, "102 wpisy"],
+];
+for (const [n, oczekiwane] of odmiany) {
+  const wynik = odmianaWpisow(n);
+  if (wynik !== oczekiwane) {
+    console.error(`FAIL odmianaWpisow(${n}) = "${wynik}", oczekiwane "${oczekiwane}"`);
+    bledy++;
+  }
+}
 
 if (bledy) {
   console.error(`test_daty: ${bledy} bledow`);

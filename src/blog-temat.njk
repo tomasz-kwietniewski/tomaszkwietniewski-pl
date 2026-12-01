@@ -9,7 +9,7 @@ pagination:
 <div class="widok kontener" style="padding-block:64px">
   <div class="blog-intro">
     <h1>{{ kat.nazwa }}</h1>
-    <p>{{ kat.opis }} {% set wTemacie = wpisy | wTemacie(kat.slug) %}{{ wTemacie.length }} {% if wTemacie.length == 1 %}wpis{% elif wTemacie.length < 5 %}wpisy{% else %}wpisów{% endif %}.</p>
+    <p>{{ kat.opis }} {% set wTemacie = wpisy | wTemacie(kat.slug) %}{{ wTemacie.length | odmianaWpisow }}.</p>
   </div>
 
   <nav class="filtry" aria-label="Filtruj wpisy po temacie">
