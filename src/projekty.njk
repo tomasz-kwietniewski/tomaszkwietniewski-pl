@@ -4,6 +4,41 @@ permalink: /projekty/
 title: Projekty
 opisSEO: "Rzeczy, które buduję po godzinach - serwis fundacji Misja MADA, konsultacje Finanse z sensem, darmowe narzędzie Budżet z sensem, kalkulator opłacalności samochodu elektrycznego, ładowanie EV z nadwyżek PV, panel energii domu, aplikacja Hormon Wzrostu Dawkowanie i inne projekty."
 ---
+{% macro oknoPodgladu(nazwa, slajdy) %}
+  <div class="okno-podgladu" data-okno-podgladu>
+    <div class="okno-podgladu__ramka">
+      <div class="okno-podgladu__pasek">
+        <div class="okno-podgladu__pasek-lewo">
+          <span class="okno-podgladu__kropka" aria-hidden="true"></span>
+          <span class="okno-podgladu__kropka" aria-hidden="true"></span>
+          <span class="okno-podgladu__kropka" aria-hidden="true"></span>
+          <span class="okno-podgladu__adres" data-okno-adres>{{ slajdy[0].adres }}</span>
+        </div>
+        <div class="okno-podgladu__strzalki">
+          <button type="button" class="okno-podgladu__nav" data-okno-prev aria-label="Poprzedni widok ({{ nazwa }})">&lsaquo;</button>
+          <button type="button" class="okno-podgladu__nav" data-okno-next aria-label="Następny widok ({{ nazwa }})">&rsaquo;</button>
+        </div>
+      </div>
+      <div class="okno-podgladu__zakladki" role="tablist" aria-label="Widoki projektu {{ nazwa }}">
+        {% for s in slajdy %}
+          <button type="button" class="okno-podgladu__tab{% if loop.first %} okno-podgladu__tab--aktywna{% endif %}" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" data-okno-tab="{{ loop.index0 }}">{{ s.etykieta }}</button>
+        {% endfor %}
+      </div>
+      <div class="okno-podgladu__ekran" data-galeria="{{ nazwa }}">
+        {% for s in slajdy %}
+          <a href="{{ s.src }}" class="projekt-foto projekt-foto--galeria okno-podgladu__slajd" {% if not loop.first %}hidden {% endif %}data-szer="{{ s.szer or 1200 }}" data-wys="{{ s.wys or 844 }}" data-podpis="{{ s.podpis }}" data-adres="{{ s.adres }}" aria-label="Powiększ zrzut: {{ s.etykieta }} ({{ nazwa }})">
+            <img src="{{ s.src }}" alt="{{ s.alt }}" class="okno-podgladu__obrazek{% if s.cale %} okno-podgladu__obrazek--cale{% endif %}" loading="lazy">
+            <span class="projekt-foto__znaczek" aria-hidden="true">Powiększ ({{ loop.index }}/{{ slajdy.length }})</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="okno-podgladu__dol">
+      <p class="okno-podgladu__podpis" data-okno-podpis>{{ slajdy[0].podpis }}</p>
+      <span class="okno-podgladu__licznik" data-okno-licznik aria-live="polite">1 / {{ slajdy.length }}</span>
+    </div>
+  </div>
+{% endmacro %}
 <div class="widok kontener" style="padding-block:64px" data-pagefind-body>
   <div class="projekty-intro">
     <h1>Projekty</h1>
@@ -12,7 +47,7 @@ opisSEO: "Rzeczy, które buduję po godzinach - serwis fundacji Misja MADA, kons
 
   <div class="projekty-siatka">
 
-    <div class="projekt-featured">
+    <div class="projekt-featured projekt-featured--okno">
       <div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
           <span class="badge">edukacja i pomoc</span>
@@ -26,12 +61,15 @@ opisSEO: "Rzeczy, które buduję po godzinach - serwis fundacji Misja MADA, kons
           <a href="https://finansezsensem.pl" rel="noopener">finansezsensem.pl</a>
         </div>
       </div>
-      <a href="https://finansezsensem.pl" rel="noopener" class="projekt-foto" aria-label="Otwórz finansezsensem.pl">
-        <img src="/assets/img/projekty/proj-finanse.webp" alt="Strona główna serwisu finansezsensem.pl" class="projekt-featured__obrazek" style="object-position:0 0" loading="lazy">
-      </a>
+      {{ oknoPodgladu("Finanse z sensem", [
+        { etykieta: "Start", adres: "finansezsensem.pl", src: "/assets/img/projekty/proj-finanse.webp", alt: "Strona główna serwisu finansezsensem.pl", podpis: "Strona główna z pełnym menu działów wiedzy i interaktywnym kalkulatorem procentu składanego." },
+        { etykieta: "Kredyt", adres: "finansezsensem.pl/kredyt-hipoteczny.html", src: "/assets/img/projekty/proj-finanse-kredyt.webp", alt: "Kalkulator nadpłaty kredytu hipotecznego na finansezsensem.pl", podpis: "Kalkulator nadpłaty kredytu: porównanie krótszego okresu ze zmniejszeniem raty i budowaniem bufora." },
+        { etykieta: "Wypłaty COI", adres: "finansezsensem.pl/wyplaty-z-portfela.html", src: "/assets/img/projekty/proj-finanse-drabinka.webp", alt: "Kalkulator drabinki obligacji COI na finansezsensem.pl", podpis: "Kalkulator drabinki 4-letnich obligacji COI: miesięczna wypłata realna od 13. miesiąca." },
+        { etykieta: "IKE i IKZE", adres: "finansezsensem.pl/wiedza-ike-ikze.html", src: "/assets/img/projekty/proj-finanse-ike.webp", alt: "Baza wiedzy o IKE, IKZE i OIPE na finansezsensem.pl", podpis: "Otwarta baza o IKE, IKZE i OIPE: aktualne limity wpłat oraz porównanie kosztów z dokumentów KID." }
+      ]) }}
     </div>
 
-    <div class="projekt-featured">
+    <div class="projekt-featured projekt-featured--okno">
       <div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
           <span class="badge">open source</span>
@@ -45,12 +83,15 @@ opisSEO: "Rzeczy, które buduję po godzinach - serwis fundacji Misja MADA, kons
           <a href="https://github.com/tomasz-kwietniewski/budzet-z-sensem" rel="noopener">Kod na GitHubie</a>
         </div>
       </div>
-      <a href="https://budzet.finansezsensem.pl" rel="noopener" class="projekt-foto" aria-label="Otwórz budzet.finansezsensem.pl">
-        <img src="/assets/img/projekty/proj-budzet.webp" alt="Budżet z sensem - podział budżetu 60/20/10/10 na przykładowych danych" class="projekt-featured__obrazek" style="object-position:0 0" loading="lazy">
-      </a>
+      {{ oknoPodgladu("Budżet z sensem", [
+        { etykieta: "Podział", adres: "budzet.finansezsensem.pl - Podział budżetu", src: "/assets/img/projekty/proj-budzet.webp", alt: "Budżet z sensem - podział budżetu 60/20/10/10 na przykładowych danych", podpis: "Podział wpływów wobec wzorca 60/20/10/10 z dobroczynnością z wierzchu i kreską celu na paskach (dane przykładowe)." },
+        { etykieta: "Miesiąc", adres: "budzet.finansezsensem.pl - Miesiąc", src: "/assets/img/projekty/proj-budzet-miesiac.webp", alt: "Budżet z sensem - widok miesiąca na przykładowych danych", podpis: "Podsumowanie miesiąca: wpływy, wydatki, odłożone i porównanie grup z typowym miesiącem." },
+        { etykieta: "Trend", adres: "budzet.finansezsensem.pl - Trend 24 miesięcy", src: "/assets/img/projekty/proj-budzet-trend.webp", alt: "Budżet z sensem - wykres trendu 24 miesięcy na przykładowych danych", podpis: "Wykres wpływów, wydatków i odłożonych w czasie (paleta przyjazna dla daltonisty) oraz tabela lat." },
+        { etykieta: "Z automatu", adres: "budzet.finansezsensem.pl - Z automatu", src: "/assets/img/projekty/proj-budzet-automat.webp", alt: "Budżet z sensem - wykryte płatności powtarzalne", podpis: "Automatycznie wykryte subskrypcje i rachunki cykliczne z kosztem miesięcznym i rocznym." }
+      ]) }}
     </div>
 
-    <div class="projekt-featured">
+    <div class="projekt-featured projekt-featured--okno">
       <div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
           <span class="badge">Serwis WWW</span>
@@ -65,12 +106,15 @@ opisSEO: "Rzeczy, które buduję po godzinach - serwis fundacji Misja MADA, kons
           <a href="/strona-fundacji-misja-mada/">Jak powstał ten projekt</a>
         </div>
       </div>
-      <a href="https://misjamada.pl" rel="noopener" class="projekt-foto" aria-label="Otwórz misjamada.pl">
-        <img src="/assets/img/projekty/proj-mada.webp" alt="Strona główna serwisu misjamada.pl" class="projekt-featured__obrazek" style="object-position:0 6.25%" loading="lazy">
-      </a>
+      {{ oknoPodgladu("Strona Fundacji Misja MADA", [
+        { etykieta: "Start", adres: "misjamada.pl", src: "/assets/img/projekty/proj-mada.webp", szer: 988, wys: 683, alt: "Strona główna serwisu misjamada.pl", podpis: "Strona główna Fundacji Misja MADA w trzech wersjach językowych (PL, EN, FR)." },
+        { etykieta: "Płatności PL/FR", adres: "misjamada.pl - darowizny PayU", src: "/media/2026/10/mada-darowizna-pl-fr.webp", szer: 1264, wys: 814, alt: "Formularz darowizn PayU po polsku i francusku", podpis: "Formularz darowizn jednorazowych i cyklicznych PayU - po polsku i po francusku." },
+        { etykieta: "Panel wpłat", adres: "misjamada.pl - panel Adopcji Serca", src: "/media/2026/10/mada-macierz-wplat.webp", szer: 990, wys: 780, alt: "Macierz wpłat Adopcji Serca na przykładowych danych", podpis: "Panel Adopcji Serca: macierz wpłat z importem wyciągu z banku (dane fikcyjne)." },
+        { etykieta: "Strefa darczyńcy", adres: "misjamada.pl - strefa darczyńcy", src: "/media/2026/10/mada-strefa-adopcje.webp", szer: 688, wys: 815, cale: true, alt: "Strefa darczyńcy z listą adopcji na przykładowych danych", podpis: "Strefa darczyńcy z logowaniem jednorazowym linkiem z maila: adopcje i historia wpłat (dane fikcyjne)." }
+      ]) }}
     </div>
 
-    <div class="projekt-featured">
+    <div class="projekt-featured projekt-featured--okno">
       <div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
           <span class="badge">edukacja i pomoc</span>
@@ -83,9 +127,11 @@ opisSEO: "Rzeczy, które buduję po godzinach - serwis fundacji Misja MADA, kons
           <a href="https://przeglad.tomaszkwietniewski.pl" rel="noopener">przeglad.tomaszkwietniewski.pl</a>
         </div>
       </div>
-      <a href="https://przeglad.tomaszkwietniewski.pl" rel="noopener" class="projekt-foto" aria-label="Otwórz przeglad.tomaszkwietniewski.pl">
-        <img src="/assets/img/projekty/proj-przeglad.webp" alt="Bezpieczeństwo cyfrowe z sensem - przeglad.tomaszkwietniewski.pl" class="projekt-featured__obrazek" style="object-position:0 0" loading="lazy">
-      </a>
+      {{ oknoPodgladu("Bezpieczeństwo cyfrowe z sensem", [
+        { etykieta: "Start", adres: "przeglad.tomaszkwietniewski.pl", src: "/assets/img/projekty/proj-przeglad.webp", alt: "Bezpieczeństwo cyfrowe z sensem - strona główna", podpis: "Strona główna usługi z formularzem zgłoszeniowym PDF i zasadą bez zobowiązań." },
+        { etykieta: "Jak to działa", adres: "przeglad.tomaszkwietniewski.pl#jak", src: "/assets/img/projekty/proj-przeglad-kroki.webp", alt: "Trzy kroki wstępnego przeglądu bezpieczeństwa", podpis: "Trzy kroki bezpłatnego wstępnego przeglądu OSINT i cztery obszary sprawdzane w raporcie." },
+        { etykieta: "Trzy etapy", adres: "przeglad.tomaszkwietniewski.pl - etapy", src: "/assets/img/projekty/proj-przeglad-zakres.webp", alt: "Trzy etapy przeglądu i wdrożenia systemu bezpieczeństwa", podpis: "Droga od bezpłatnej diagnozy przez pełny przegląd na żywo po wdrożenie menedżera haseł, 2FA i kopii." }
+      ]) }}
     </div>
 
     <div class="projekt-featured">

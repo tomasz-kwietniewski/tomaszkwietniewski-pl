@@ -394,7 +394,52 @@
     });
   }
 
-  [initMenu, initPasekPostepu, initFiltrBloga, initEmail, initDonut, initFormularze, initSzukaj, initGaleria]
+  /* ---------- Interaktywne okienka podglądu (zakładki na /projekty/) ----------
+     Przełącza widoczny zrzut w [data-okno-podgladu]; klik w obrazek otwiera pełny widok
+     w istniejącym modalu initGaleria() dokładnie na aktywnym slajdzie. */
+  function initOknoPodgladu() {
+    document.querySelectorAll("[data-okno-podgladu]").forEach(function (okno) {
+      var slajdy = Array.prototype.slice.call(okno.querySelectorAll(".okno-podgladu__slajd"));
+      var zakladki = Array.prototype.slice.call(okno.querySelectorAll("[data-okno-tab]"));
+      if (slajdy.length < 2) return;
+      var adresEl = okno.querySelector("[data-okno-adres]");
+      var podpisEl = okno.querySelector("[data-okno-podpis]");
+      var licznikEl = okno.querySelector("[data-okno-licznik]");
+      var poprz = okno.querySelector("[data-okno-prev]");
+      var nast = okno.querySelector("[data-okno-next]");
+      var nr = 0;
+
+      function pokaz(i) {
+        nr = (i + slajdy.length) % slajdy.length;
+        slajdy.forEach(function (s, k) { s.hidden = k !== nr; });
+        zakladki.forEach(function (z, k) {
+          var akt = k === nr;
+          z.classList.toggle("okno-podgladu__tab--aktywna", akt);
+          z.setAttribute("aria-selected", akt ? "true" : "false");
+        });
+        var a = slajdy[nr];
+        if (adresEl && a.dataset.adres) adresEl.textContent = a.dataset.adres;
+        if (podpisEl && a.dataset.podpis) podpisEl.textContent = a.dataset.podpis;
+        if (licznikEl) licznikEl.textContent = (nr + 1) + " / " + slajdy.length;
+      }
+
+      zakladki.forEach(function (z, k) {
+        z.addEventListener("click", function () { pokaz(k); });
+        z.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            e.preventDefault();
+            var nowy = (k + (e.key === "ArrowRight" ? 1 : -1) + zakladki.length) % zakladki.length;
+            pokaz(nowy);
+            zakladki[nowy].focus();
+          }
+        });
+      });
+      if (poprz) poprz.addEventListener("click", function () { pokaz(nr - 1); });
+      if (nast) nast.addEventListener("click", function () { pokaz(nr + 1); });
+    });
+  }
+
+  [initMenu, initPasekPostepu, initFiltrBloga, initEmail, initDonut, initFormularze, initSzukaj, initGaleria, initOknoPodgladu]
     .forEach(function (init) {
       try { init(); } catch (err) {
         if (window.console && console.error) console.error("site.js: " + init.name, err);
