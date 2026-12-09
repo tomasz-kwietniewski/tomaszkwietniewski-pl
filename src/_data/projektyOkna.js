@@ -17,7 +17,7 @@ const OKNA = {
     nazwa: "Budżet z sensem",
     slajdy: [
       { etykieta: "Podział", adres: "budzet.finansezsensem.pl - Podział budżetu", src: "/assets/img/projekty/proj-budzet.webp", alt: "Budżet z sensem - podział budżetu 60/20/10/10 na przykładowych danych", podpis: "Podział wpływów wobec wzorca 60/20/10/10 z dobroczynnością z wierzchu i kreską celu na paskach (dane przykładowe)." },
-      { etykieta: "Miesiąc", adres: "budzet.finansezsensem.pl - Miesiąc", src: "/assets/img/projekty/proj-budzet-miesiac.webp", alt: "Budżet z sensem - widok miesiąca na przykładowych danych", podpis: "Podsumowanie miesiąca: wpływy, wydatki, odłożone i porównanie grup z typowym miesiącem." },
+      { etykieta: "Miesiąc", adres: "budzet.finansezsensem.pl - Miesiąc", src: "/assets/img/projekty/proj-budzet-miesiac.webp", alt: "Budżet z sensem - widok miesiąca na przykładowych danych", podpis: "Podsumowanie miesiąca: wpływy, wydatki, odłożone, porównanie grup z typowym miesiącem i operacje od największej kwoty." },
       { etykieta: "Trend", adres: "budzet.finansezsensem.pl - Trend 24 miesięcy", src: "/assets/img/projekty/proj-budzet-trend.webp", alt: "Budżet z sensem - wykres trendu 24 miesięcy na przykładowych danych", podpis: "Wykres wpływów, wydatków i odłożonych w czasie (paleta przyjazna dla daltonisty) oraz tabela lat." },
       { etykieta: "Z automatu", adres: "budzet.finansezsensem.pl - Z automatu", src: "/assets/img/projekty/proj-budzet-automat.webp", alt: "Budżet z sensem - wykryte płatności powtarzalne", podpis: "Automatycznie wykryte subskrypcje i rachunki cykliczne z kosztem miesięcznym i rocznym." },
     ],
