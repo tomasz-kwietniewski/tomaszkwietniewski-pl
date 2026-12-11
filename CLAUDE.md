@@ -71,7 +71,10 @@ na ten adres (szczegóły DNS i pułapka certyfikatu: pamięć projektu, `WDROZE
   `.md` jest artefaktem, nie da się go rozjechać ze źródłem. `zloz.py` blokuje zapis,
   gdy w treści są puste linie wewnątrz `.esej`, długie myślniki albo nie zgadza się
   bilans `<div>`. **Nie edytować tego `.md` ręcznie ani przez Pages CMS.**
-  Wykresy SVG w tym eseju są w kontenerze `.plotno` (przewijanie w poziomie) - bez tego
+  Tak samo powstaje `2026-12-12-prywatna-emerytura-z-pasywnego-inwestowania-w-polsce.md`
+  (warsztat o tej samej nazwie w `docs/artykuly/`, liczby liczy `narzedzia/audyt.py`, wykresy
+  rysuje w przeglądarce `narzedzia/wykresy.js` na szerokość ekranu, więc na telefonie się nie przewijają).
+  Wykresy SVG w eseju o piłce są w kontenerze `.plotno` (przewijanie w poziomie) - bez tego
   wykres 720 px zgnieciony do 240 px na telefonie ma etykiety wielkości 3 px.
 - Osadzenia YouTube: build przepisuje `youtube.com/embed` na `youtube-nocookie.com`
   (`lib/media.js`) - film nie zapisuje cookies, dopóki użytkownik nie kliknie play.
@@ -106,6 +109,19 @@ na ten adres (szczegóły DNS i pułapka certyfikatu: pamięć projektu, `WDROZE
   opublikowane i pilnuje, że zaplanowane NIE wyciekły do `_site`. Publikacja natychmiastowa
   = data bieżąca/przeszła. UWAGA: GitHub wyłącza cron po 60 dniach bez commitów - po dłuższej
   przerwie przed zaplanowaniem wpisu odpalić ręcznie Run workflow (szczegóły: WDROZENIE.md).
+- **Publikacja o konkretnej godzinie (od 2026-12-11): na cron NIE można liczyć.** Od 24.11 do
+  10.12.2026 GitHub uruchamiał go zwykle raz dziennie, ok. 15-18 czasu polskiego. Gdy godzina ma
+  znaczenie, po pushu wpisu uzbroić workflow `publikacja-o-czasie.yml`. Wait timer środowiska
+  ustawić tak, żeby minął 5-30 minut przed publikacją, resztę job przesypia sam:
+  ```bash
+  KIEDY="2026-12-12 08:12"; SLUG="slug-wpisu"
+  MIN=$(python -c "import datetime as d;print(int((d.datetime.fromisoformat('$KIEDY')-d.datetime.now()).total_seconds()/60)-10)")
+  gh api -X PUT repos/tomasz-kwietniewski/tomaszkwietniewski-pl/environments/publikacja-o-czasie -F wait_timer=$MIN
+  gh workflow run publikacja-o-czasie.yml --ref main -f kiedy="$KIEDY" -f slug="$SLUG"
+  ```
+  Wpis pojawia się ok. 2-3 minuty po `KIEDY` (tyle trwa build i deploy). Minuty liczy Python, bo `date` w Git Bash
+  nie zna strefy Europe/Warsaw (podstawia GMT). Odwołanie: anulować run
+  i zmienić datę wpisu, bo cron też go ujawni.
 - **Wpis archiwalny (data cofnięta w przeszłość, od 2026-08-06):** reprint starej treści
   dostaje `date` z epoki oryginału i `modified` z realną datą przeniesienia. Skutek: wpis
   ląduje na dole `/blog/` (sortowanie tylko po `date`), NIE trafia na stronę główną
@@ -205,7 +221,7 @@ gh workflow run "Deploy na GitHub Pages" --ref main
   źródłowe i raporty PDF nie mogą tam trafić). Jeden folder w `docs/artykuly/` = jeden wpis,
   nazwa folderu = nazwa pliku `.md` bez rozszerzenia; tematy bez daty publikacji w
   `docs/pomysly/`. Schemat i mapa zawartości: `docs/README.md`.
-- Ton tekstów: prosto, po ludzku, bez patosu i sprzedażowego języka.
+- Ton tekstów: prosto, po ludzku, bez patosu i sprzedażowego języka. Przy pisaniu i redagowaniu wpisów na blog używaj wspólnego skilla `styl-tomasza` (`C:\Users\L857K\.claude\skills\styl-tomasza\SKILL.md`) w parze z `C:\Users\L857K\.claude\rules\pisanie-artykulow.md`.
 - Weryfikacja przed "gotowe": realne uruchomienie + testy w przeglądarce (asercje DOM,
   konsola bez błędów), nie tylko "kompiluje się".
 
