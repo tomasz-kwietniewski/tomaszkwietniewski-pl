@@ -201,21 +201,21 @@ Na wykresach widać dwie lekcje, o których łatwo zapomnieć w hossie:
 
 W tabeli widać też odpowiedź na dwa częste pytania: co jeśli nie masz całej kwoty w styczniu oraz ile zabierają prowizje? Rozłożenie limitu na 12 równych miesięcznych wpłat daje wynik nieco niższy (ok. 713 tys. zł u Ewy Nowak i 225 tys. zł u Janusza Kowalskiego), ale bardzo zbliżony XIRR - liczy się regularność. Z kolei prowizje, które przyjąłem (0,39 procent na GPW i 0,45 procent na Xetrze razem z przewalutowaniem), uszczuplają końcowy majątek o niecałe pół procent (ok. 3,0 tys. zł i 1,1 tys. zł). Nie warto z ich powodu odwlekać startu.
 
-## Wracam do pytania z początku: czy to się da?
+## Wracam do pytania z początku: czy da się w Polsce wypracować własną, niezależną emeryturę?
 
 Moim zdaniem tak, da się. Pani Ewa nie przeszła jeszcze całej drogi, ale po 15 latach ma ponad trzy czwarte miliona złotych, a przed sobą kolejne lata pracy, oszczędzania i inwestowania. Może 5, może 10, a może 15.
 
-Nie zakładam, że giełda dalej będzie dawać średnio 15 procent rocznie w złotówkach. W swoich planach rozsądniej liczyć skromniejsze 3-4 procent powyżej inflacji. Przyjąłem więc 3,5 procent i dalsze wpłaty po 28 260 zł rocznie, wszystko w dzisiejszych złotówkach. W nawiasie jest kwota, którą można by wypłacać co miesiąc, biorąc z portfela 4 procent rocznie:
+Nie zakładam, że giełda dalej będzie dawać średnio 15 procent rocznie w złotówkach. W swoich planach rozsądniej liczyć skromniejsze 3-4 procent powyżej inflacji. Przyjąłem więc 3,5 procent i dalsze wpłacanie pełnego limitu IKE: w 2027 r. będzie to 30 099 zł, a w następnych latach podnoszę tę kwotę o inflację (limit zależy od średniej płacy, więc może rosnąć szybciej). Wyniki podaję w dzisiejszych złotówkach, czyli po odjęciu inflacji. W nawiasie jest kwota, którą można by wypłacać co miesiąc, biorąc z portfela 4 procent rocznie:
 
 | Kiedy | Ewa Nowak | Janusz Kowalski |
 |---|---|---|
-| za 5 lat | 1,06 mln zł (3,5 tys. zł) | 435 tys. zł (1,5 tys. zł) |
-| za 10 lat | 1,42 mln zł (4,7 tys. zł) | 674 tys. zł (2,2 tys. zł) |
-| za 15 lat | 1,84 mln zł (6,1 tys. zł) | 957 tys. zł (3,2 tys. zł) |
+| za 5 lat | 1,07 mln zł (3,6 tys. zł) | 445 tys. zł (1,5 tys. zł) |
+| za 10 lat | 1,44 mln zł (4,8 tys. zł) | 696 tys. zł (2,3 tys. zł) |
+| za 15 lat | 1,87 mln zł (6,2 tys. zł) | 994 tys. zł (3,3 tys. zł) |
 
 To tylko założenia i po drodze na pewno trafią się gorsze lata. Widać jednak, że pani Ewa może spokojnie uzbierać duży dodatek do emerytury z ZUS, czyli swoją prywatną emeryturę. Dzięki niej będzie mogła przestać pracować, kiedy sama uzna, że już pora, i zająć się w życiu także innymi sprawami. Praca będzie wtedy jej wyborem.
 
-Pan Janusz zaczął osiem lat później i ma sporo do nadrobienia, ale wcale nie stoi na przegranej pozycji;-) Przy tych samych założeniach za niecałe 12 lat miałby tyle, ile pani Ewa ma dzisiaj. Obojgu pomogło to samo: nie czekali na idealny moment ani idealny fundusz, tylko wykorzystywali limity IKE, gdy było to możliwe. Ty też możesz zacząć od kwoty, na którą Cię teraz stać.
+Pan Janusz zaczął osiem lat później i ma sporo do nadrobienia, ale wcale nie stoi na przegranej pozycji;-) Przy tych samych założeniach za ok. 11 lat miałby mniej więcej tyle, ile pani Ewa ma dzisiaj. Obojgu pomogło to samo: nie czekali na idealny moment ani idealny fundusz, tylko wykorzystywali limity IKE, gdy było to możliwe. Ty też możesz zacząć od kwoty, na którą Cię teraz stać.
 
 Jeśli chcesz poukładać u siebie taki prosty system - od poduszki w obligacjach po konto IKE i wybór ETF-ów - pomagam w tym na indywidualnych konsultacjach: [Finanse z sensem](https://finansezsensem.pl). Pierwsza rozmowa jest bezpłatna.
 
