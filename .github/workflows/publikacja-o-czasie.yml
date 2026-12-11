@@ -1,0 +1,65 @@
+name: Publikacja o czasie
+
+# Uruchamia deploy o konkretnej godzinie, żeby wpis z przyszłą datą ujawnił się na czas.
+# Cron w deploy-pages.yml bywa opóźniony o wiele godzin, więc zostaje tylko zapasem.
+# Długie czekanie załatwia wait timer środowiska "publikacja-o-czasie" (nie zużywa runnera),
+# a ostatnie minuty ten job przesypia sam. Instrukcja: CLAUDE.md, "Publikacja zaplanowana".
+# Odwołanie: Actions, ten run, Cancel workflow (i zmiana daty wpisu, bo cron też go ujawni).
+on:
+  workflow_dispatch:
+    inputs:
+      kiedy:
+        description: "Czas polski, np. 2026-12-12 08:12"
+        required: true
+      slug:
+        description: "Slug wpisu do sprawdzenia po deployu (puste = bez sprawdzania)"
+        default: ""
+
+permissions:
+  actions: write
+
+jobs:
+  publikuj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: publikacja-o-czasie
+      deployment: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      KIEDY: ${{ inputs.kiedy }}
+      SLUG: ${{ inputs.slug }}
+    steps:
+      - name: Czekanie do wyznaczonej godziny
+        run: |
+          set -euo pipefail
+          cel=$(TZ=Europe/Warsaw date -d "$KIEDY" +%s)
+          zostalo=$(( cel - $(date +%s) + 5 ))
+          echo "Cel: $KIEDY (czas polski), zostało ${zostalo} s"
+          if [ "$zostalo" -gt 3600 ]; then
+            echo "::error::Do publikacji została ponad godzina - wait timer środowiska jest za krótki."
+            exit 1
+          fi
+          if [ "$zostalo" -gt 0 ]; then sleep "$zostalo"; fi
+      - name: Deploy
+        run: |
+          set -euo pipefail
+          start=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run deploy-pages.yml --ref main
+          id=""
+          for _ in 1 2 3 4 5 6; do
+            sleep 10
+            id=$(gh run list --workflow deploy-pages.yml --event workflow_dispatch --limit 5 \
+              --json databaseId,createdAt --jq "[.[] | select(.createdAt >= \"$start\")][0].databaseId // empty")
+            if [ -n "$id" ]; then break; fi
+          done
+          if [ -z "$id" ]; then echo "::error::Deploy nie powstał."; exit 1; fi
+          echo "Deploy: $id"
+          gh run watch "$id" --interval 15 --exit-status > /dev/null
+      - name: Wpis jest na stronie
+        if: inputs.slug != ''
+        run: |
+          sleep 15
+          curl -sSf -o /dev/null -w "HTTP %{http_code}\n" --retry 2 --retry-delay 60 --retry-all-errors \
+            "https://tomaszkwietniewski.pl/${SLUG}/"
