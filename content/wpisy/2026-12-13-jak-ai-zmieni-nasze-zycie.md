@@ -90,6 +90,11 @@ Nie znam odpowiedzi na pytanie z tytułu, ale dużo o tym myślę. To ciekawe i 
 .pasek-w .tor i{display:block;height:100%;background:var(--n4)}
 .pasek-w .tor i.jasny{background:repeating-linear-gradient(135deg,var(--n2) 0 6px,var(--n1) 6px 12px)}
 
+/* 6. Nota o powstaniu tekstu */
+.fala.nota{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:14.5px;line-height:1.65;color:var(--grafit)}
+.fala.nota h3{font-size:16px;margin:0 0 6px;color:var(--tekst)}
+.fala.nota p{margin:0}
+
 @media (max-width:700px){
 .fala.spis ol{columns:1}
 .pietro.p2{width:88%}.pietro.p3{width:76%}.pietro.p4{width:64%}
@@ -234,7 +239,7 @@ Podcast i pozostałe filmy:
 
 Dane: Stanford Digital Economy Lab, [Canaries in the Coal Mine?](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) (aktualizacja z sierpnia 2026), oraz raport justjoin.it i rocketjobs.pl [Junior na rynku pracy 2026](https://rocketjobs.com/raport-junior-2026/raport) (omówienie w [money.pl](https://www.money.pl/gospodarka/coraz-trudniej-o-pierwsza-prace-w-branzy-it-sztuczna-inteligencja-zmienia-wymagania-wobec-juniorow-7357619352545504a.html)).
 
-Ilustrację na górze wpisu wygenerowałem z pomocą AI.
+<div class="fala nota"><h3>Jak powstał ten tekst</h3><p>Ten wpis powstał tak, jak opisuję pracę z agentami. Temat i pomysł są moje. Wybrałem filmy i podcast, napisałem wstęp, powiedziałem, co ma się znaleźć w tekście, dopisałem własne doświadczenia, czytałem i komentowałem każdą wersję i decydowałem, co zostaje. Agenci AI (Claude i Gemini) pobrali transkrypcje filmów, streścili je, sprawdzili liczby w źródłach, zaproponowali kompozycję i grafiki. Myśli z filmów należą do ich autorów, linki są wyżej. Ile procent jest czyje, trudno mi policzyć. Podpisuję się pod całością ja. Ilustrację na górze wygenerowałem z pomocą AI.</p></div>
 
 <script>
 (function(){var l=document.querySelector('[data-lejek]');if(!l)return;
