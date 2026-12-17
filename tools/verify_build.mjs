@@ -79,6 +79,12 @@ const oMnieHtml = readFileSync(path.join(SITE, "o-mnie", "index.html"), "utf8");
 if (!oMnieHtml.includes('href="/tematy/prywatna-emerytura/"')) blad("/o-mnie/ nie linkuje do /tematy/prywatna-emerytura/ - strona zostanie bez wejścia");
 else ok("/o-mnie/ linkuje do /tematy/prywatna-emerytura/");
 
+// /wsparcie/ kieruje na Suppi (bez pozostałości po buycoffee.to)
+const wsparcieHtml = readFileSync(path.join(SITE, "wsparcie", "index.html"), "utf8");
+if (!wsparcieHtml.includes('href="https://suppi.pl/tomaszkwietniewski"')) blad("/wsparcie/ nie linkuje do https://suppi.pl/tomaszkwietniewski");
+else if (wsparcieHtml.includes("buycoffee.to")) blad("/wsparcie/ nadal zawiera buycoffee.to");
+else ok("/wsparcie/: link do Suppi (bez buycoffee.to)");
+
 // Materiały dla czytelników newslettera (passthrough z materialy/newsletter): każdy ma
 // index.html z noindex i bez data-pagefind-body, a PDF, do którego linkuje, istnieje.
 const matDir = path.join(SITE, "newsletter");

@@ -92,7 +92,7 @@ na ten adres (szczegóły DNS i pułapka certyfikatu: pamięć projektu, `WDROZE
 - Disclaimer inwestycyjny automatyczny pod wpisami "Finanse i emerytura" + w portfelu na O mnie.
 - Newsletter: formularz POST na endpoint MailerLite z dawnego embedu (fetch w site.js, sukces
   -> `/dziekuje-bardzo/`). RSS `/feed.xml` + fallback `/feed/`. Wyszukiwarka Pagefind (modal).
-  Fonty self-hosted (woff2, `src/assets/fonts/`). Postaw kawę: buycoffee.to/tomaszkwietniewski.
+  Fonty self-hosted (woff2, `src/assets/fonts/`). Postaw kawę: suppi.pl/tomaszkwietniewski.
 - Komendy: `npm run dev` (podgląd z live reload), `npm run build` (clean + Eleventy + Pagefind),
   `npm run check` (test dat + asercje `tools/verify_build.mjs` + kontrola treści
   `tools/sprawdz_wpis.mjs`), `npm run verify` (build + check).

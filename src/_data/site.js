@@ -12,7 +12,7 @@ export default {
   mailerlite: {
     action: "https://assets.mailerlite.com/jsonp/689059/forms/104814304741557524/subscribe",
   },
-  buycoffee: "https://buycoffee.to/tomaszkwietniewski",
+  suppi: "https://suppi.pl/tomaszkwietniewski",
   github: "https://github.com/tomasz-kwietniewski",
   rok: new Date().getFullYear(),
   // Wpis to goła domena (tekst = adres) albo obiekt { nazwa, url } gdy adres
