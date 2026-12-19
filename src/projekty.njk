@@ -212,18 +212,19 @@ opisSEO: "Rzeczy, które buduję po godzinach - serwis fundacji Misja MADA, kons
     </div>
 
     <div class="projekt">
-      <a href="https://play.google.com/store/apps/details?id=pl.hormonwzrostu" rel="noopener" class="projekt-foto" aria-label="Otwórz aplikację w Google Play">
-        {% obrazek "/assets/img/projekty/proj-hormon.webp", alt="Aplikacja Hormon Wzrostu Dawkowanie: ekran główny z kalendarzem, zapis dawki z wyborem miejsca wkłucia oraz eksport do Excela", klasa="projekt__obrazek", styl="object-position:50% 8%;background:#EEF3F7", szerokosci=[600, 1200], sizes="(max-width: 700px) calc(100vw - 48px), 600px" %}
+      <a href="https://hormon.tomaszkwietniewski.pl" rel="noopener" class="projekt-foto" aria-label="Otwórz hormon.tomaszkwietniewski.pl">
+        {% obrazek "/assets/img/projekty/proj-hormon.webp", alt="Aplikacja Hormon Wzrostu Dawkowanie na Androidzie: ekran główny z kalendarzem, zapis dawki z wyborem miejsca wkłucia oraz eksport do Excela", klasa="projekt__obrazek", styl="object-position:50% 8%;background:#EEF3F7", szerokosci=[600, 1200], sizes="(max-width: 700px) calc(100vw - 48px), 600px" %}
       </a>
       <div class="projekt__naglowek">
         <h2>Hormon Wzrostu Dawkowanie</h2>
-        <span class="badge badge--ciemny">Google Play</span>
+        <span class="badge badge--ciemny">Android i iPhone</span>
       </div>
-      <p>Aplikacja na Androida (Kotlin, Jetpack Compose), która powstała z własnej potrzeby - syn jest w programie lekowym. Codziennie o ustalonej porze przypomina o dawce alarmem o priorytecie budzika, odpornym na usypianie aplikacji, a podanie odznacza się jednym tapnięciem.</p>
-      <p>Cykl ampułki prowadzi według faktycznie podanych dawek - pominięty dzień nie przesuwa rozpiski. Nową ampułkę oznacza rodzic, bo dozownik bywa niedokładny i z ampułki wychodzi zwykle dawka czy dwie więcej, niż wynika z pojemności; aplikacja zawsze proponuje dawkę dzienną i osobno podpowiada, ile w ampułce zostało. Do tego kalendarz historii z komentarzami, korekta podanej dawki, podpowiedź rotacji miejsc wkłucia, eksport do Excela i kopie zapasowe z przenosinami na nowy telefon. Dane zostają wyłącznie na urządzeniu: bez konta i bez sieci. Interfejs po polsku i angielsku.</p>
-      <p>Opublikowana w Google Play z konta organizacji (aplikacje zdrowotne tego wymagają), dostępna w 177 krajach. Aplikacja tylko przypomina o dawce wpisanej przez rodzica - dawkowanie zawsze ustala lekarz.</p>
+      <p>Aplikacja powstała z własnej potrzeby - syn jest w programie lekowym i codziennie dostaje dawkę hormonu wzrostu. Przy każdym dniu rodzic zaznacza „podano” albo „pominięto”, wybiera miejsce wkłucia (aplikacja podpowiada następne w rotacji) i może dodać komentarz. Gdy oznaczy nową ampułkę, aplikacja liczy, ile w niej zostało, i pod koniec podpowiada, ile podać ostatniego dnia. Całą historię widać w kalendarzu, a eksport do Excela przydaje się na wizytę u lekarza.</p>
+      <p>Wersja na Androida (Kotlin, Jetpack Compose) jest w Google Play i przypomina alarmem o priorytecie budzika. Na iPhone'a powstała wersja webowa z tą samą logiką: instaluje się ją z Safari na ekran główny, działa offline, a przypomnienie trafia do Kalendarza jako codzienne wydarzenie z pliku .ics.</p>
+      <p>Kopie zapasowe w JSON są wymienne między Androidem a iPhone'em, a dane zostają na urządzeniu, bez konta i serwera. Aplikacja pilnuje tylko dawki wpisanej przez rodzica - dawkowanie zawsze ustala lekarz.</p>
       <div class="projekt__linki">
-        <a href="https://play.google.com/store/apps/details?id=pl.hormonwzrostu" rel="noopener">Zobacz w Google Play</a>
+        <a href="https://hormon.tomaszkwietniewski.pl" rel="noopener">hormon.tomaszkwietniewski.pl</a>
+        <a href="https://github.com/tomasz-kwietniewski/hormon-wzrostu-web" rel="noopener">Kod wersji webowej</a>
       </div>
     </div>
 
