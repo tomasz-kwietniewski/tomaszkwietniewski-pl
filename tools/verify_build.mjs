@@ -144,6 +144,21 @@ else {
   }
 }
 
+// Demo systemu przypomnień (passthrough z demo/przypomnienia): jeden plik na zmyślonych sprawach.
+{
+  const plik = path.join(SITE, "projekty", "przypomnienia-demo", "index.html");
+  if (!existsSync(plik)) blad("demo przypomnień: brak index.html");
+  else {
+    const html = readFileSync(plik, "utf8");
+    const projektyHtml = readFileSync(path.join(SITE, "projekty", "index.html"), "utf8");
+    if (!html.includes('name=robots content="noindex"')) blad("demo przypomnień: brak noindex");
+    else if (!html.includes("data-demo=przypomnienia") || !html.includes("Wszystkie sprawy są zmyślone")) blad("demo przypomnień: brak znacznika demo");
+    else if (/Musuł|192\.168\.|100\.\d+\.\d+\.\d+|kwietniewscy\.pl/.test(html)) blad("demo przypomnień: prywatny adres w HTML");
+    else if (!projektyHtml.includes('href="/projekty/przypomnienia-demo/"')) blad("/projekty/ nie linkuje demo przypomnień");
+    else ok("demo przypomnień: noindex, znacznik zmyślonych danych, link z /projekty/");
+  }
+}
+
 // /blog/ musi listować wszystkie opublikowane wpisy. Łapie regresję typu
 // "async w include+for renderuje pustą siatkę" - strona istnieje, kart brak.
 const blogHtml = readFileSync(path.join(SITE, "blog", "index.html"), "utf8");

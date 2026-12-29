@@ -58,6 +58,9 @@ export default function (eleventyConfig) {
   // Build z prywatnego repo zuzycie-pradu: python panel/demo/generuj_dane.py, potem
   // panel/web: npm run build:demo i kopia panel/demo/dist do demo/energia - nie edytować ręcznie.
   eleventyConfig.addPassthroughCopy({ "demo/energia": "projekty/energia-demo" });
+  // Demo systemu przypomnień na ZMYŚLONYCH sprawach (prawdziwy rejestr jest prywatny). Generuje prywatne repo
+  // synology-nas: python -X utf8 przypomnienia/demo/zbuduj_demo.py <repo>/demo/przypomnienia - nie edytować ręcznie.
+  eleventyConfig.addPassthroughCopy({ "demo/przypomnienia": "projekty/przypomnienia-demo" });
   // Materiały tylko dla czytelników newslettera (/newsletter/RRRR-MM/<temat>/): samodzielne
   // strony noindex z PDF-em obok. Bez data-pagefind-body i poza sitemapą, więc nie ma ich
   // w wyszukiwarce ani na blogu - wejście wyłącznie z linku w mailu. PDF generowany lokalnie
