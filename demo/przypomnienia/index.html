@@ -1,0 +1,188 @@
+<!doctype html><html lang=pl><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex"><link rel=icon type="image/svg+xml" href="/assets/img/favicon.svg"><title>System przypomnień - demo na zmyślonych sprawach</title><style>
+:root{--t:#fbfaf7;--k:#fff;--c:#1f2328;--s:#666d75;--l:#e4e0d8;--a:#b3261e;--p:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--t:#16181b;--k:#1f2226;--c:#e8e6e1;--s:#a3a8ae;--l:#33373d;--a:#ff8a80;--p:#e0b050}}
+*{box-sizing:border-box}body{margin:0;background:var(--t);color:var(--c);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:24px;margin:0}h2{font-size:18px;margin:32px 0 8px}
+.m{color:var(--s);font-size:14px}.al{border:1px solid var(--a);color:var(--a);padding:12px;border-radius:8px;margin:16px 0}
+.w{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--l)}.d{flex:0 0 76px;font-variant-numeric:tabular-nums;font-weight:600}
+.po{color:var(--a)}.bl{color:var(--p)}details{background:var(--k);border:1px solid var(--l);border-radius:8px;margin:8px 0;padding:10px 12px}
+summary{cursor:pointer;font-weight:600}.stan{margin:6px 0}.s{padding:8px 0;border-top:1px solid var(--l)}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:8px 0 0}.f textarea{flex:1 1 260px;min-height:40px;font:inherit;
+padding:6px 8px;border:1px solid var(--l);border-radius:6px;background:var(--t);color:var(--c)}
+button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--s);border-radius:6px;background:var(--k);color:var(--c);cursor:pointer}
+button.cof{border:0;background:none;text-decoration:underline;padding:0 4px;color:var(--s)}.oc{font-size:14px;margin-top:6px}
+.oc b{font-weight:600}a{color:inherit}
+.wejscie{display:block;margin:16px 0;padding:14px 16px;border:2px solid var(--c);border-radius:10px;font-weight:600;text-decoration:none;font-size:18px}
+.p{display:grid;grid-template-columns:1fr 250px;gap:20px;padding:16px 0;border-top:1px solid var(--l)}
+.p h3{font-size:17px;margin:0 0 6px}.p .r{display:flex;flex-direction:column;gap:8px}.p .r button{width:100%;padding:8px 12px;font-size:15px}
+.p .r textarea{width:100%;min-height:64px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--l);border-radius:6px;background:var(--t);color:var(--c)}
+.p .r form{margin:0;display:flex;flex-direction:column;gap:6px}.pasek{background:var(--k);border:1px solid var(--l);border-radius:8px;padding:10px 12px;margin:12px 0;font-size:15px}
+.czysta{font-size:20px;margin:40px 0;text-align:center}
+@media (max-width:640px){.p{grid-template-columns:1fr}}.w>div{min-width:0;overflow-wrap:anywhere}.m{overflow-wrap:anywhere}.s:target{outline:2px solid var(--p);outline-offset:4px;border-radius:4px}
+/* Tylko demo. Terminy bliskie niebieskie zamiast brazowych: czerwony obok brazowego jest nieczytelny dla daltonisty. */
+:root{--p:#1f5fa8}
+@media (prefers-color-scheme:dark){:root{--p:#8fbcff}}
+.baner{background:#17324d;color:#fff;font-size:15px}.baner p{max-width:860px;margin:0 auto;padding:10px 16px}
+.zakladki{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.zakladki button{padding:8px 14px;font-size:15px}
+.zakladki button[aria-selected=true]{background:var(--c);color:var(--t);border-color:var(--c);font-weight:600}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 system-ui,sans-serif;background:var(--k);border:1px solid var(--l);border-radius:8px;padding:16px}
+.push{max-width:460px;background:var(--k);border:1px solid var(--l);border-radius:14px;padding:12px 14px;margin:12px 0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style></head><body data-demo=przypomnienia><div class=baner><p><b>Demo.</b> Wszystkie sprawy są zmyślone, a kliknięcia działają tylko w tej karcie. <a href="/projekty/#przypomnienia">Wróć do opisu projektu</a></p></div><main><div class=zakladki role=tablist aria-label=Widoki><button type=button role=tab id="t-przeglad" aria-controls="w-przeglad" aria-selected=false>Przegląd tygodnia</button><button type=button role=tab id="t-lista" aria-controls="w-lista" aria-selected=false>Pełna lista</button><button type=button role=tab id="t-mail" aria-controls="w-mail" aria-selected=false>Mail w poniedziałek</button><button type=button role=tab id="t-push" aria-controls="w-push" aria-selected=false>Telefon</button></div><section class=widok id="w-przeglad" role=tabpanel aria-labelledby="t-przeglad" hidden><h1>Przegląd spraw</h1><p class=m>Zostało 6 z 6 otwartych. Ocenione w tym tygodniu znikają z listy, w poniedziałek wracają wszystkie. Sprawy z terminem dalej niż za 7 dni (1) pojawią się tu, gdy termin się zbliży. <a href="/">Pełna lista</a></p><section class=p id="s-oc"><div><div class=m>Samochód, termin 12.01.2027</div><h3>Przedłużyć OC</h3><div><div>Porównać trzy oferty i opłacić polisę.</div><div><b>O co chodzi:</b> Polisa odnowi się sama, ale po wyższej stawce niż u konkurencji.</div><div><b>Czy warto teraz:</b> Tak, porównanie zajmie około pół godziny.</div><div><b>Kiedy:</b> Dziś albo jutro wieczorem.</div><div class=m>Czeka na: Tomasz, potwierdzone 3 dni temu, źródło: notatka projektu</div></div></div><div class=r><form method="post" action="/"><input type="hidden" name="id" value="oc"><input type="hidden" name="wroc" value="ocena"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form method="post" action="/"><input type="hidden" name="id" value="oc"><input type="hidden" name="wroc" value="ocena"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" placeholder="Notatka dla Claude&#39;a"></textarea><button>Zapisz notatkę</button></form></div></section><section class=p id="s-przeglad"><div><div class=m>Samochód, termin 17.01.2027</div><h3>Umówić przegląd techniczny</h3><div><div>Zadzwonić do stacji i wybrać godzinę.</div><div><b>O co chodzi:</b> Bez ważnego przeglądu nie wolno jeździć.</div><div><b>Czy warto teraz:</b> Tak, w styczniu terminy szybko znikają.</div><div><b>Kiedy:</b> W tym tygodniu, przegląd najlepiej rano.</div><div class=m>Czeka na: Tomasz, potwierdzone 5 dni temu, źródło: notatka projektu</div></div></div><div class=r><form method="post" action="/"><input type="hidden" name="id" value="przeglad"><input type="hidden" name="wroc" value="ocena"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form method="post" action="/"><input type="hidden" name="id" value="przeglad"><input type="hidden" name="wroc" value="ocena"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" placeholder="Notatka dla Claude&#39;a"></textarea><button>Zapisz notatkę</button></form></div></section><section class=p id="s-probna-kopia"><div><div class=m>Domowy serwer</div><h3>Odtworzyć jeden folder z kopii</h3><div><div>Pobrać folder ze zdjęciami z kopii i porównać pliki.</div><div><b>O co chodzi:</b> Dopiero próba odtworzenia pokazuje, że kopia nadaje się do użycia.</div><div><b>Czy warto teraz:</b> Może poczekać do wolnego wieczoru.</div><div><b>Kiedy:</b> Do końca miesiąca.</div><div class=m>Czeka na: Tomasz, potwierdzone 9 dni temu, źródło: notatka projektu</div></div></div><div class=r><form method="post" action="/"><input type="hidden" name="id" value="probna-kopia"><input type="hidden" name="wroc" value="ocena"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form method="post" action="/"><input type="hidden" name="id" value="probna-kopia"><input type="hidden" name="wroc" value="ocena"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" placeholder="Notatka dla Claude&#39;a"></textarea><button>Zapisz notatkę</button></form></div></section><section class=p id="s-uwagi-zarzadu"><div><div class=m>Strona klubu szachowego</div><h3>Uwagi zarządu do nowej strony</h3><div><div>Zebrać uwagi i nanieść poprawki.</div><div><b>O co chodzi:</b> Bez zgody zarządu nie można przełączyć adresu na nową wersję.</div><div><b>Czy warto teraz:</b> Nie, zarząd spotyka się w czwartek.</div><div><b>Kiedy:</b> Po zebraniu.</div><div class=m>Czeka na: Tomasz, potwierdzone 12 dni temu, źródło: notatka projektu</div></div></div><div class=r><form method="post" action="/"><input type="hidden" name="id" value="uwagi-zarzadu"><input type="hidden" name="wroc" value="ocena"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form method="post" action="/"><input type="hidden" name="id" value="uwagi-zarzadu"><input type="hidden" name="wroc" value="ocena"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" placeholder="Notatka dla Claude&#39;a"></textarea><button>Zapisz notatkę</button></form></div></section><section class=p id="s-sadzonki"><div><div class=m>Ogród</div><h3>Wybrać sadzonki do rabaty</h3><div><div>Zrobić listę roślin i sprawdzić ceny.</div><div><b>O co chodzi:</b> Szkółka przyjmuje zamówienia od marca.</div><div><b>Czy warto teraz:</b> Nie, wystarczy wrócić do tego w lutym.</div><div><b>Kiedy:</b> Druga połowa lutego.</div><div class=m>Czeka na: Tomasz, potwierdzone 65 dni temu, źródło: notatka projektu</div></div></div><div class=r><form method="post" action="/"><input type="hidden" name="id" value="sadzonki"><input type="hidden" name="wroc" value="ocena"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form method="post" action="/"><input type="hidden" name="id" value="sadzonki"><input type="hidden" name="wroc" value="ocena"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" placeholder="Notatka dla Claude&#39;a"></textarea><button>Zapisz notatkę</button></form></div></section><section class=p id="s-wykonawca"><div><div class=m>Taras</div><h3>Termin od wykonawcy tarasu</h3><div><div>Czekamy na datę rozpoczęcia prac.</div><div><b>O co chodzi:</b> Od tej daty zależy zamówienie drewna.</div><div><b>Czy warto teraz:</b> Wystarczy krótki SMS z pytaniem.</div><div><b>Kiedy:</b> Jeśli nie odpisze do środy.</div><div class=m>Czeka na: wykonawca, potwierdzone 17 dni temu, źródło: notatka projektu</div></div></div><div class=r><form method="post" action="/"><input type="hidden" name="id" value="wykonawca"><input type="hidden" name="wroc" value="ocena"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form method="post" action="/"><input type="hidden" name="id" value="wykonawca"><input type="hidden" name="wroc" value="ocena"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" placeholder="Notatka dla Claude&#39;a"></textarea><button>Zapisz notatkę</button></form></div></section></section><section class=widok id="w-lista" role=tabpanel aria-labelledby="t-lista" hidden><h1>Stan projektów</h1><p class=m>Odczyt 11.01.2027 07:30, ostatni przebieg: 11.01.2027 07:30. Otwartych spraw: 7.</p><a class=wejscie href="/ocena">Przegląd spraw: zostało 6 do oceny w tym tygodniu</a><h2>Terminy</h2><div class=w><div class="d bl">12.01.27</div><div><div><div>Porównać trzy oferty i opłacić polisę.</div><div><b>O co chodzi:</b> Polisa odnowi się sama, ale po wyższej stawce niż u konkurencji.</div><div><b>Czy warto teraz:</b> Tak, porównanie zajmie około pół godziny.</div><div><b>Kiedy:</b> Dziś albo jutro wieczorem.</div><div class=m>Czeka na: Tomasz, potwierdzone 3 dni temu, źródło: notatka projektu</div></div><a class=m href="#s-oc">oceń</a></div></div><div class=w><div class="d bl">17.01.27</div><div><div><div>Zadzwonić do stacji i wybrać godzinę.</div><div><b>O co chodzi:</b> Bez ważnego przeglądu nie wolno jeździć.</div><div><b>Czy warto teraz:</b> Tak, w styczniu terminy szybko znikają.</div><div><b>Kiedy:</b> W tym tygodniu, przegląd najlepiej rano.</div><div class=m>Czeka na: Tomasz, potwierdzone 5 dni temu, źródło: notatka projektu</div></div><a class=m href="#s-przeglad">oceń</a></div></div><div class=w><div class="d ">04.02.27</div><div><div><div>Przelew za kolejny rok.</div><div><b>O co chodzi:</b> Po terminie adres strony przestanie działać.</div><div><b>Czy warto teraz:</b> Jeszcze nie, przypomnienie przyjdzie dzień wcześniej.</div><div><b>Kiedy:</b> Na początku lutego.</div><div class=m>Czeka na: Tomasz, potwierdzone 12 dni temu, źródło: notatka projektu</div></div><a class=m href="#s-faktura">oceń</a></div></div><h2>Dom</h2><details open><summary>Ogród (1)</summary><p class=stan>Projekt rabat gotowy, sadzenie wiosną.</p><p class=m>Stan sprzed 40 dni</p><div class=s id="s-sadzonki"><div><div>Zrobić listę roślin i sprawdzić ceny.</div><div><b>O co chodzi:</b> Szkółka przyjmuje zamówienia od marca.</div><div><b>Czy warto teraz:</b> Nie, wystarczy wrócić do tego w lutym.</div><div><b>Kiedy:</b> Druga połowa lutego.</div><div class=m>Czeka na: Tomasz, potwierdzone 65 dni temu, źródło: notatka projektu</div></div><div class=oc>Twój komentarz z 09.01: Przygotuj listę roślin do cienia. <b>Claude pyta: Mają być zimozielone czy mogą gubić liście?</b></div><form class=f method="post" action="/"><input type="hidden" name="id" value="sadzonki"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form class=f method="post" action="/"><input type="hidden" name="id" value="sadzonki"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" rows="2" placeholder="Komentarz dla Claude&#39;a"></textarea><button>Zapisz komentarz</button></form></div></details><details open><summary>Samochód (2)</summary><p class=stan>Przegląd techniczny i polisa kończą się w styczniu.</p><p class=m>Stan sprzed 3 dni</p><div class=s id="s-oc"><div><div>Porównać trzy oferty i opłacić polisę.</div><div><b>O co chodzi:</b> Polisa odnowi się sama, ale po wyższej stawce niż u konkurencji.</div><div><b>Czy warto teraz:</b> Tak, porównanie zajmie około pół godziny.</div><div><b>Kiedy:</b> Dziś albo jutro wieczorem.</div><div class=m>Czeka na: Tomasz, potwierdzone 3 dni temu, źródło: notatka projektu</div></div><form class=f method="post" action="/"><input type="hidden" name="id" value="oc"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form class=f method="post" action="/"><input type="hidden" name="id" value="oc"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" rows="2" placeholder="Komentarz dla Claude&#39;a"></textarea><button>Zapisz komentarz</button></form></div><div class=s id="s-przeglad"><div><div>Zadzwonić do stacji i wybrać godzinę.</div><div><b>O co chodzi:</b> Bez ważnego przeglądu nie wolno jeździć.</div><div><b>Czy warto teraz:</b> Tak, w styczniu terminy szybko znikają.</div><div><b>Kiedy:</b> W tym tygodniu, przegląd najlepiej rano.</div><div class=m>Czeka na: Tomasz, potwierdzone 5 dni temu, źródło: notatka projektu</div></div><form class=f method="post" action="/"><input type="hidden" name="id" value="przeglad"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form class=f method="post" action="/"><input type="hidden" name="id" value="przeglad"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" rows="2" placeholder="Komentarz dla Claude&#39;a"></textarea><button>Zapisz komentarz</button></form></div></details><details open><summary>Taras (1)</summary><p class=stan>Drewno wybrane, wykonawca ma podać termin.</p><p class=m>Stan sprzed 6 dni</p><div class=s id="s-wykonawca"><div><div>Czekamy na datę rozpoczęcia prac.</div><div><b>O co chodzi:</b> Od tej daty zależy zamówienie drewna.</div><div><b>Czy warto teraz:</b> Wystarczy krótki SMS z pytaniem.</div><div><b>Kiedy:</b> Jeśli nie odpisze do środy.</div><div class=m>Czeka na: wykonawca, potwierdzone 17 dni temu, źródło: notatka projektu</div></div><form class=f method="post" action="/"><input type="hidden" name="id" value="wykonawca"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form class=f method="post" action="/"><input type="hidden" name="id" value="wykonawca"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" rows="2" placeholder="Komentarz dla Claude&#39;a"></textarea><button>Zapisz komentarz</button></form></div></details><h2>Technika</h2><details open><summary>Domowy serwer (1)</summary><p class=stan>Kopie zapasowe działają, dysk zapasowy zamówiony.</p><p class=m>Stan sprzed 9 dni</p><div class=s id="s-probna-kopia"><div><div>Pobrać folder ze zdjęciami z kopii i porównać pliki.</div><div><b>O co chodzi:</b> Dopiero próba odtworzenia pokazuje, że kopia nadaje się do użycia.</div><div><b>Czy warto teraz:</b> Może poczekać do wolnego wieczoru.</div><div><b>Kiedy:</b> Do końca miesiąca.</div><div class=m>Czeka na: Tomasz, potwierdzone 9 dni temu, źródło: notatka projektu</div></div><div class=oc>Twój komentarz z 09.01: Sprawdź, ile miejsca zostało na dysku zapasowym. <b>Claude: Zostało 1,2 TB z 4 TB, wystarczy na około półtora roku.</b></div><form class=f method="post" action="/"><input type="hidden" name="id" value="probna-kopia"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form class=f method="post" action="/"><input type="hidden" name="id" value="probna-kopia"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" rows="2" placeholder="Komentarz dla Claude&#39;a"></textarea><button>Zapisz komentarz</button></form></div></details><details open><summary>Strona klubu szachowego (2)</summary><p class=stan>Nowa wersja gotowa, zarząd ogląda.</p><p class=m>Stan sprzed 12 dni</p><div class=s id="s-uwagi-zarzadu"><div><div>Zebrać uwagi i nanieść poprawki.</div><div><b>O co chodzi:</b> Bez zgody zarządu nie można przełączyć adresu na nową wersję.</div><div><b>Czy warto teraz:</b> Nie, zarząd spotyka się w czwartek.</div><div><b>Kiedy:</b> Po zebraniu.</div><div class=m>Czeka na: Tomasz, potwierdzone 12 dni temu, źródło: notatka projektu</div></div><form class=f method="post" action="/"><input type="hidden" name="id" value="uwagi-zarzadu"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form class=f method="post" action="/"><input type="hidden" name="id" value="uwagi-zarzadu"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" rows="2" placeholder="Komentarz dla Claude&#39;a"></textarea><button>Zapisz komentarz</button></form></div><div class=s id="s-faktura"><div><div>Przelew za kolejny rok.</div><div><b>O co chodzi:</b> Po terminie adres strony przestanie działać.</div><div><b>Czy warto teraz:</b> Jeszcze nie, przypomnienie przyjdzie dzień wcześniej.</div><div><b>Kiedy:</b> Na początku lutego.</div><div class=m>Czeka na: Tomasz, potwierdzone 12 dni temu, źródło: notatka projektu</div></div><form class=f method="post" action="/"><input type="hidden" name="id" value="faktura"><button name="akcja" value="wisi">Nadal wisi</button><button name="akcja" value="ukryj">Nie pokazuj</button></form><form class=f method="post" action="/"><input type="hidden" name="id" value="faktura"><input type="hidden" name="akcja" value="komentarz"><textarea name="tekst" maxlength="1000" rows="2" placeholder="Komentarz dla Claude&#39;a"></textarea><button>Zapisz komentarz</button></form></div></details></section><section class=widok id="w-mail" role=tabpanel aria-labelledby="t-mail" hidden><h1>Mail w poniedziałek</h1><p class=m>Temat: Przegląd spraw 11.01</p><pre>Przegląd z 11.01.2027. System działa.
+Przegląd spraw do oceny: https://przypomnienia.przyklad.pl/ocena
+
+=== Komentarze czekające na Claude&#x27;a ===
+
+- Wybrać sadzonki do rabaty (09.01): Przygotuj listę roślin do cienia
+  Claude pyta: Mają być zimozielone czy mogą gubić liście?
+
+=== Co Claude zrobił z Twoimi komentarzami (ostatnie 7 dni) ===
+
+- Odtworzyć jeden folder z kopii: Sprawdź, ile miejsca zostało na dysku zapasowym
+  Claude: Zostało 1,2 TB z 4 TB, wystarczy na około półtora roku.
+
+=== Po terminie i terminy w ciągu 7 dni ===
+
+Przedłużyć OC [12.01]
+  O co chodzi: Polisa odnowi się sama, ale po wyższej stawce niż u konkurencji.
+  Czy warto teraz: Tak, porównanie zajmie około pół godziny.
+  Kiedy: Dziś albo jutro wieczorem.
+  Czeka na: Tomasz
+  Oceń: https://przypomnienia.przyklad.pl/ocena#s-oc
+
+Umówić przegląd techniczny [17.01]
+  O co chodzi: Bez ważnego przeglądu nie wolno jeździć.
+  Czy warto teraz: Tak, w styczniu terminy szybko znikają.
+  Kiedy: W tym tygodniu, przegląd najlepiej rano.
+  Czeka na: Tomasz
+  Oceń: https://przypomnienia.przyklad.pl/ocena#s-przeglad
+
+
+=== Czeka na Ciebie: w najbliższych tygodniach ===
+
+Odtworzyć jeden folder z kopii
+  O co chodzi: Dopiero próba odtworzenia pokazuje, że kopia nadaje się do użycia.
+  Czy warto teraz: Może poczekać do wolnego wieczoru.
+  Kiedy: Do końca miesiąca.
+  Czeka na: Tomasz
+  Oceń: https://przypomnienia.przyklad.pl/ocena#s-probna-kopia
+
+Uwagi zarządu do nowej strony
+  O co chodzi: Bez zgody zarządu nie można przełączyć adresu na nową wersję.
+  Czy warto teraz: Nie, zarząd spotyka się w czwartek.
+  Kiedy: Po zebraniu.
+  Czeka na: Tomasz
+  Oceń: https://przypomnienia.przyklad.pl/ocena#s-uwagi-zarzadu
+
+
+=== Czeka na Ciebie: może poczekać ===
+
+Wybrać sadzonki do rabaty
+  O co chodzi: Szkółka przyjmuje zamówienia od marca.
+  Czy warto teraz: Nie, wystarczy wrócić do tego w lutym.
+  Kiedy: Druga połowa lutego.
+  Czeka na: Tomasz
+  Oceń: https://przypomnienia.przyklad.pl/ocena#s-sadzonki
+
+
+=== Czeka na innych dłużej niż 14 dni ===
+
+Termin od wykonawcy tarasu
+  O co chodzi: Od tej daty zależy zamówienie drewna.
+  Czy warto teraz: Wystarczy krótki SMS z pytaniem.
+  Kiedy: Jeśli nie odpisze do środy.
+  Czeka na: wykonawca
+  Oceń: https://przypomnienia.przyklad.pl/ocena#s-wykonawca
+
+
+=== Niepotwierdzane od ponad 60 dni, zamknąć albo odświeżyć ===
+
+- Wybrać sadzonki do rabaty
+
+Pełny stan projektów: https://przypomnienia.przyklad.pl
+Sprawy oceniasz w przeglądzie: nadal wisi, nie pokazuj albo notatka dla Claude&#x27;a.</pre></section><section class=widok id="w-push" role=tabpanel aria-labelledby="t-push" hidden><h1>Powiadomienia na telefonie</h1><p>Dzień przed terminem przychodzi jedno powiadomienie.</p><div class=push><div class=m>Przypomnienia, 7:30</div><b>Jutro: Przedłużyć OC</b><div>Termin 12.01.2027. Polisa odnowi się sama, ale po wyższej stawce niż u konkurencji. Kiedy: Dziś albo jutro wieczorem.</div></div><h2>Gdy coś przestanie działać</h2><p>System pilnuje też siebie i innych usług. Gdyby stanął cały serwer, mail wysyła niezależny strażnik uruchamiany codziennie poza domem.</p><div class=push><div class=m>Przypomnienia, 7:30</div><b>Problem z systemem przypomnień</b><div>Kopia z komputera na NAS ma 4 dni. Albo komputer był wyłączony, albo Backup Synology Drive stanął.</div></div><div class=push><div class=m>Przypomnienia, 7:30</div><b>Kopia zapasowa nie działa</b><div>Kopia zapasowa zdjęć: ostatni udany przebieg 09.01.2027 02:00. Zadanie stoi albo kończy się błędem.</div></div></section></main><script>(function () {
+  var zakladki = [].slice.call(document.querySelectorAll('[role=tab]'));
+  function pokaz(id, fokus) {
+    zakladki.forEach(function (z) {
+      var moja = z.id === 't-' + id;
+      z.setAttribute('aria-selected', moja);
+      z.tabIndex = moja ? 0 : -1;
+      document.getElementById(z.getAttribute('aria-controls')).hidden = !moja;
+      if (moja && fokus) z.focus();
+    });
+  }
+  zakladki.forEach(function (z, i) {
+    z.addEventListener('click', function () { pokaz(z.id.slice(2)); });
+    z.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (k) pokaz(zakladki[(i + k + zakladki.length) % zakladki.length].id.slice(2), true);
+    });
+  });
+
+  var przeglad = document.getElementById('w-przeglad');
+  var licznik = przeglad.querySelector('p.m');
+  var wejscie = document.querySelector('#w-lista .wejscie');
+  var wszystkie = przeglad.querySelectorAll('.p').length;
+  var historia = [];
+  var opisy = { wisi: 'nadal wisi', ukryj: 'nie pokazuj', komentarz: 'notatka dla agenta' };
+
+  var pasek = document.createElement('div');
+  pasek.className = 'pasek';
+  pasek.setAttribute('aria-live', 'polite');
+  pasek.hidden = true;
+  licznik.after(pasek);
+  var koniec = document.createElement('p');
+  koniec.className = 'czysta';
+  koniec.textContent = 'Czysta karta: wszystkie sprawy ocenione w tym tygodniu.';
+  koniec.hidden = true;
+  pasek.after(koniec);
+
+  function odswiez() {
+    var zostalo = wszystkie - historia.length;
+    licznik.firstChild.textContent = licznik.firstChild.textContent.replace(/Zostało \d+/, 'Zostało ' + zostalo);
+    wejscie.textContent = 'Przegląd spraw: zostało ' + zostalo + ' do oceny w tym tygodniu';
+    koniec.hidden = zostalo > 0;
+    pasek.hidden = !historia.length;
+    pasek.textContent = '';
+    if (!historia.length) return;
+    var o = historia[historia.length - 1];
+    pasek.append('Ostatnio: ' + o.sekcja.querySelector('h3').textContent + ' - ' + opisy[o.akcja] + ' ');
+    if (o.akcja === 'komentarz') pasek.append('(w prawdziwym systemie agent zajmie się nią w nocy) ');
+    var cofnij = document.createElement('button');
+    cofnij.type = 'button';
+    cofnij.className = 'cof';
+    cofnij.textContent = 'cofnij';
+    cofnij.addEventListener('click', function () {
+      historia.pop().sekcja.hidden = false;
+      odswiez();
+      o.sekcja.querySelector('button').focus();
+    });
+    pasek.append(cofnij);
+  }
+
+  document.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var sekcja = e.target.closest('#w-przeglad .p');
+    if (!sekcja) return;
+    var pole = e.target.querySelector('textarea');
+    if (pole && !pole.value.trim()) { pole.focus(); return; }
+    historia.push({ sekcja: sekcja, akcja: pole ? 'komentarz' : e.submitter.value });
+    sekcja.hidden = true;
+    odswiez();
+  });
+  // Na pelnej liscie formularze sa tylko w prawdziwym systemie; w demo ocenia sie w przegladzie.
+  document.querySelectorAll('#w-lista form').forEach(function (f) { f.remove(); });
+  document.querySelectorAll('main a[href="/"],main a[href="/ocena"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      pokaz(a.getAttribute('href') === '/' ? 'lista' : 'przeglad', true);
+      window.scrollTo(0, 0);
+    });
+  });
+  document.querySelectorAll('#w-lista a.m[href^="#s-"]').forEach(function (a) { a.remove(); });
+  document.querySelectorAll('#w-przeglad .p[id]').forEach(function (s) { s.id = 'o-' + s.id; });
+  pokaz('przeglad');
+})();
+</script></body></html>

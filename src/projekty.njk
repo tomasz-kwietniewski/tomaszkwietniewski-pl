@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 permalink: /projekty/
 title: Projekty
-opisSEO: "Rzeczy, które buduję po godzinach - serwis fundacji Misja MADA, konsultacje Finanse z sensem, darmowe narzędzie Budżet z sensem, kalkulator opłacalności samochodu elektrycznego, ładowanie EV z nadwyżek PV, panel energii domu, aplikacja Hormon Wzrostu Dawkowanie i inne projekty."
+opisSEO: "Rzeczy, które buduję po godzinach - serwis fundacji Misja MADA, konsultacje Finanse z sensem, darmowe narzędzie Budżet z sensem, kalkulator opłacalności samochodu elektrycznego, ładowanie EV z nadwyżek PV, panel energii domu, system przypomnień, aplikacja Hormon Wzrostu Dawkowanie i inne projekty."
 ---
 {% macro oknoPodgladu(nazwa, slajdy) %}
   <div class="okno-podgladu" data-okno-podgladu>
@@ -208,6 +208,22 @@ opisSEO: "Rzeczy, które buduję po godzinach - serwis fundacji Misja MADA, kons
       <div class="projekt__linki">
         <a href="/projekty/momentum-demo/">Zobacz demo panelu</a>
         <a href="https://momentum.kwietniewscy.pl" rel="noopener">momentum.kwietniewscy.pl (dostęp po zalogowaniu)</a>
+      </div>
+    </div>
+
+    <div class="projekt" id="przypomnienia">
+      <a href="/projekty/przypomnienia-demo/" class="projekt-foto" aria-label="Zobacz demo systemu przypomnień">
+        {% obrazek "/assets/img/projekty/proj-przypomnienia.webp", alt="Demo systemu przypomnień: lista spraw do oceny w tym tygodniu z przyciskami Nadal wisi, Nie pokazuj i polem na notatkę", klasa="projekt__obrazek", styl="object-position:0 0", szerokosci=[600, 1200], sizes="(max-width: 1024px) calc(100vw - 96px), 560px" %}
+      </a>
+      <div class="projekt__naglowek">
+        <h2>System przypomnień</h2>
+        <span class="badge">Python + Docker</span>
+      </div>
+      <p>Przy kilkunastu projektach naraz gubiły mi się sprawy, które czekają na kogoś albo mają termin. Teraz każda ma krótki opis: o co chodzi, czy warto siadać do niej teraz i kiedy. Codziennie o 7:30 domowy serwer sprawdza listę i dzień przed terminem wysyła powiadomienie na telefon, a w poniedziałek przychodzi mail z przeglądem.</p>
+      <p>Przegląd robię na stronie: przy każdej sprawie klikam „nadal wisi” albo „nie pokazuj”, mogę też dopisać notatkę. Notatkami zajmuje się w nocy agent AI, a gdy czegoś nie wie, zadaje pytanie przy sprawie.</p>
+      <p>System pilnuje też innych usług w domu i samego siebie. Gdy kopia danych z komputera nie dochodzi albo któraś usługa przestaje działać, dostaję alarm. Na wypadek awarii całego serwera codziennie sprawdza go zadanie w GitHub Actions, czyli poza domem. Kod w Pythonie napisali agenci, bez zewnętrznych bibliotek, i sprawdza go 100 testów. Prawdziwa lista jest prywatna, więc w demo wszystkie sprawy są zmyślone.</p>
+      <div class="projekt__linki">
+        <a href="/projekty/przypomnienia-demo/">Wypróbuj demo przypomnień</a>
       </div>
     </div>
 
