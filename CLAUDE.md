@@ -9,8 +9,8 @@ Trzy role strony: blog (sprawdzone treści: inwestowanie pasywne, technologie, t
 wizytówka osobista z sekcją projektów, baza newslettera (MailerLite - ta sama lista co dotąd).
 
 Strona jest NA ŻYWO od 2026-07-17 (GitHub Pages, deploy automatyczny z push do main).
-Stary WordPress dalej działa na SEOHost pod IP 188.210.222.8 - rollback to apex A z powrotem
-na ten adres (szczegóły DNS i pułapka certyfikatu: pamięć projektu, `WDROZENIE.md`).
+Stary WordPress na SEOHost usunięty 2026-12-30 (kopia na NAS). Postępowanie przy awarii: `WDROZENIE.md`,
+szczegóły DNS i pułapka certyfikatu: pamięć projektu.
 
 ## Stan projektu (co już jest zrobione)
 
@@ -146,7 +146,7 @@ na ten adres (szczegóły DNS i pułapka certyfikatu: pamięć projektu, `WDROZE
 | `demo/przypomnienia/` | klikalne demo systemu przypomnień na ZMYŚLONYCH sprawach (prawdziwy rejestr jest prywatny), passthrough pod `/projekty/przypomnienia-demo/`. **Artefakt - nie edytować ręcznie.** Generuje prywatne repo `synology-nas`: `python -X utf8 przypomnienia/demo/zbuduj_demo.py <ten katalog>`, z prawdziwego kodu strony. Jeden plik, bez zapytań sieciowych. `noindex`, poza Pagefind; `verify_build.mjs` pilnuje noindex, znacznika demo, braku prywatnych adresów i linku z /projekty/ |
 | `materialy/newsletter/` | materiały tylko dla czytelników newslettera, kopiowane passthrough pod `/newsletter/RRRR-MM/<temat>/` (`index.html` + PDF obok, wspólny `RRRR-MM/dokument.css`). Samodzielne strony `noindex`, bez `data-pagefind-body`, poza sitemapą i blogiem - wejście tylko z linku w mailu. Ten sam HTML jest źródłem PDF: po zmianie treści wygenerować PDF ponownie (skill `dokument-html-pdf`, potem zmiana nazwy `index.pdf` na nazwę z linku „Pobierz PDF”) i obejrzeć strony. `verify_build.mjs` pilnuje noindex, braku Pagefind, istnienia PDF i braku w sitemapie. Pierwsze: 2026-10 (Trade Republic, ETF w kopercie ślubnej). Treść maila nie jest w repo: `docs/newslettery/` |
 | `tools/sprawdz_wpis.mjs` | kontrola treści w `npm run check`: offset w datach (pułapka Pages CMS), interpunkcja nowych wpisów, bogate eseje (puste linie w `.esej`, `<pre><code>`, 1x h1) + ostrzeżenie o zmianie `<style>` |
-| `tools/migracja/` | archiwalne skrypty migracji z WP (`export_wp.py`, `fix_entities.py` i inne; opis w `tools/migracja/README.md`; stary WP żyje pod 188.210.222.8) |
+| `tools/migracja/` | archiwalne skrypty migracji z WP (`export_wp.py`, `fix_entities.py` i inne; opis w `tools/migracja/README.md`; stary WP usunięty 2026-12-30) |
 
 ## Frontmatter wpisu
 
@@ -229,7 +229,7 @@ gh workflow run "Deploy na GitHub Pages" --ref main
 ## Ekosystem (linki powiązane ze stroną)
 
 github.com/tomasz-kwietniewski | misjamada.pl | najlepsipilkarze.tomaszkwietniewski.pl |
-pedalowaniezsensem.tomaszkwietniewski.pl (archiwum 2014; domena pedalowaniezsensem.pl WYGASŁA) |
+pedalowaniezsensem.tomaszkwietniewski.pl (archiwum 2014, od 2026-12-30 statyczne, osobne prywatne repo; domena pedalowaniezsensem.pl WYGASŁA) |
 przeglad.tomaszkwietniewski.pl | momentum.kwietniewscy.pl (NAS przez tunel Cloudflare, za logowaniem Cloudflare Access; dawny adres momentum.tomaszkwietniewski.pl nie ma już DNS). Kafelek na Projektach prowadzi od 2026-10-06 do planszy demo `/projekty/momentum-demo/` (GEM i Larsson z prawdziwych notowań, pozycje przykładowe), prawdziwy panel jako link drugorzędny |
 finansezsensem.pl (usługa konsultacji finansowych, live od 2026-07-20; kafelek na Projektach,
 wzmianka na /tematy/prywatna-emerytura/ i link w "Kim jestem" na stronie głównej) |

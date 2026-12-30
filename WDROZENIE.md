@@ -11,18 +11,16 @@ zostały wykonane i NIE należy ich powtarzać (historia: git log, pamięć proj
 - Domena: apex `tomaszkwietniewski.pl`, rekordy A w panelu DNS SEOHost na adresy GitHuba:
   185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
   (+ AAAA 2606:50c0:8000..8003::153). Plik CNAME przez passthrough `CNAME.gotowy` -> `CNAME`.
-- Stary WordPress DZIAŁA dalej na SEOHost pod IP **188.210.222.8** (zapas do rollbacku).
+- Stary WordPress na SEOHost został USUNIĘTY 2026-12-30. Kopia plików i bazy leży na domowym NAS. Na SEOHost zostają
+  DNS i poczta domeny, więc domeny w panelu nie usuwać.
 
-## Rollback (strona na Pages padła / trzeba wrócić do WP)
+## Rollback
 
-1. Panel DNS SEOHost: usuń rekordy A GitHuba dla apexu i ustaw **A -> 188.210.222.8**.
-2. Poczekaj na propagację (TTL; zwykle do godziny).
-3. PUŁAPKA CERTYFIKATU: po powrocie na SEOHost sprawdź, czy certyfikat SSL dla
-   domeny na hostingu jest ważny (szczegóły: pamięć projektu, notatka o certyfikatach).
-   ACME na SEOHost wystawia i odnawia automatycznie - ale po okresie wskazywania
-   na GitHub walidacja mogła nie przebiegać.
-4. Stary WP ma treści tylko do daty migracji (2026-07) - nowsze wpisy istnieją
-   wyłącznie w tym repo.
+Powrotu do WordPressa przez zmianę DNS już nie ma.
+
+- Zepsuta zmiana w treści lub kodzie: `git revert` i push do main.
+- Dłuższa awaria GitHub Pages: `npm run build`, wgrać `_site/` do `public_html` domeny na SEOHost i ustawić
+  rekord A apexu na 188.210.222.8. Potem sprawdzić certyfikat SSL na hostingu. Tej ścieżki nie testowano.
 
 ## Awaria builda / deployu (strona stoi, deploy nie przechodzi)
 
